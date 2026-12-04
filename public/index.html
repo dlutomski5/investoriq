@@ -373,12 +373,12 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
         <div class="ga-tile-note">35% S&amp;P 500 / 65% Agg, rebalanced monthly</div>
       </div>
       <div class="ga-card ga-tile" id="tile-cash-20y">
-        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market</div>
+        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market/<wbr>CDs</div>
         <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="cash" data-source="summary_20y" data-field="end_value" data-where="series=cash">—</div>
         <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="cash" data-source="summary_20y" data-field="cum_pct" data-where="series=cash">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="cash" data-source="summary_20y" data-field="cagr_pct" data-where="series=cash">—</span> a year</div>
         <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="cash" data-source="summary_20y" data-field="real_cum_pct" data-where="series=cash">—</b></div>
         <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="cash">—</span></div>
-        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX)</div>
+        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX). Featured short-term bank CDs have typically paid similar rates.</div>
       </div>
       <div class="ga-card ga-tile" id="tile-checking-20y">
         <div class="ga-tile-label"><span class="ga-sw" data-series="checking"></span>Checking account</div>
@@ -422,7 +422,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -442,7 +442,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -461,20 +461,20 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       </div>
       <div class="ga-tablewrap" data-unit-panel="usd">
         <table class="ga-table" id="table-usd-20y" data-source="growth_20y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowsusd"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="pct" hidden>
         <table class="ga-table" id="table-pct-20y" data-source="cumulative_20y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowspct"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="real" hidden>
         <p class="ga-tablecap">In <span class="dash-skeleton" data-draw="pbase" data-source="growth_20y" data-field="month" data-row="0">—</span> dollars. Ends at the latest CPI month.</p>
         <table class="ga-table" id="table-real-20y" data-source="real_20y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
           <tbody data-draw="rowsreal"></tbody>
         </table>
       </div>
@@ -531,12 +531,12 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
         <div class="ga-tile-note">35% S&amp;P 500 / 65% Agg, rebalanced monthly</div>
       </div>
       <div class="ga-card ga-tile" id="tile-cash-10y">
-        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market</div>
+        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market/<wbr>CDs</div>
         <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="cash" data-source="summary_10y" data-field="end_value" data-where="series=cash">—</div>
         <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="cash" data-source="summary_10y" data-field="cum_pct" data-where="series=cash">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="cash" data-source="summary_10y" data-field="cagr_pct" data-where="series=cash">—</span> a year</div>
         <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="cash" data-source="summary_10y" data-field="real_cum_pct" data-where="series=cash">—</b></div>
         <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="cash">—</span></div>
-        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX)</div>
+        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX). Featured short-term bank CDs have typically paid similar rates.</div>
       </div>
       <div class="ga-card ga-tile" id="tile-checking-10y">
         <div class="ga-tile-label"><span class="ga-sw" data-series="checking"></span>Checking account</div>
@@ -580,7 +580,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -600,7 +600,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -619,20 +619,20 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       </div>
       <div class="ga-tablewrap" data-unit-panel="usd">
         <table class="ga-table" id="table-usd-10y" data-source="growth_10y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowsusd"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="pct" hidden>
         <table class="ga-table" id="table-pct-10y" data-source="cumulative_10y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowspct"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="real" hidden>
         <p class="ga-tablecap">In <span class="dash-skeleton" data-draw="pbase" data-source="growth_10y" data-field="month" data-row="0">—</span> dollars. Ends at the latest CPI month.</p>
         <table class="ga-table" id="table-real-10y" data-source="real_10y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
           <tbody data-draw="rowsreal"></tbody>
         </table>
       </div>
@@ -689,12 +689,12 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
         <div class="ga-tile-note">35% S&amp;P 500 / 65% Agg, rebalanced monthly</div>
       </div>
       <div class="ga-card ga-tile" id="tile-cash-5y">
-        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market</div>
+        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market/<wbr>CDs</div>
         <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="cash" data-source="summary_5y" data-field="end_value" data-where="series=cash">—</div>
         <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="cash" data-source="summary_5y" data-field="cum_pct" data-where="series=cash">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="cash" data-source="summary_5y" data-field="cagr_pct" data-where="series=cash">—</span> a year</div>
         <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="cash" data-source="summary_5y" data-field="real_cum_pct" data-where="series=cash">—</b></div>
         <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="cash">—</span></div>
-        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX)</div>
+        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX). Featured short-term bank CDs have typically paid similar rates.</div>
       </div>
       <div class="ga-card ga-tile" id="tile-checking-5y">
         <div class="ga-tile-label"><span class="ga-sw" data-series="checking"></span>Checking account</div>
@@ -738,7 +738,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -758,7 +758,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -777,20 +777,20 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       </div>
       <div class="ga-tablewrap" data-unit-panel="usd">
         <table class="ga-table" id="table-usd-5y" data-source="growth_5y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowsusd"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="pct" hidden>
         <table class="ga-table" id="table-pct-5y" data-source="cumulative_5y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowspct"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="real" hidden>
         <p class="ga-tablecap">In <span class="dash-skeleton" data-draw="pbase" data-source="growth_5y" data-field="month" data-row="0">—</span> dollars. Ends at the latest CPI month.</p>
         <table class="ga-table" id="table-real-5y" data-source="real_5y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
           <tbody data-draw="rowsreal"></tbody>
         </table>
       </div>
@@ -847,12 +847,12 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
         <div class="ga-tile-note">35% S&amp;P 500 / 65% Agg, rebalanced monthly</div>
       </div>
       <div class="ga-card ga-tile" id="tile-cash-2023">
-        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market</div>
+        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market/<wbr>CDs</div>
         <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="cash" data-source="summary_2023" data-field="end_value" data-where="series=cash">—</div>
         <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="cash" data-source="summary_2023" data-field="cum_pct" data-where="series=cash">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="cash" data-source="summary_2023" data-field="cagr_pct" data-where="series=cash">—</span> a year</div>
         <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="cash" data-source="summary_2023" data-field="real_cum_pct" data-where="series=cash">—</b></div>
         <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="cash">—</span></div>
-        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX)</div>
+        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX). Featured short-term bank CDs have typically paid similar rates.</div>
       </div>
       <div class="ga-card ga-tile" id="tile-checking-2023">
         <div class="ga-tile-label"><span class="ga-sw" data-series="checking"></span>Checking account</div>
@@ -896,7 +896,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -916,7 +916,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -935,20 +935,20 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       </div>
       <div class="ga-tablewrap" data-unit-panel="usd">
         <table class="ga-table" id="table-usd-2023" data-source="growth_2023" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowsusd"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="pct" hidden>
         <table class="ga-table" id="table-pct-2023" data-source="cumulative_2023" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowspct"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="real" hidden>
         <p class="ga-tablecap">In <span class="dash-skeleton" data-draw="pbase" data-source="growth_2023" data-field="month" data-row="0">—</span> dollars. Ends at the latest CPI month.</p>
         <table class="ga-table" id="table-real-2023" data-source="real_2023" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
           <tbody data-draw="rowsreal"></tbody>
         </table>
       </div>
@@ -1005,12 +1005,12 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
         <div class="ga-tile-note">35% S&amp;P 500 / 65% Agg, rebalanced monthly</div>
       </div>
       <div class="ga-card ga-tile" id="tile-cash-2y">
-        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market</div>
+        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market/<wbr>CDs</div>
         <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="cash" data-source="summary_2y" data-field="end_value" data-where="series=cash">—</div>
         <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="cash" data-source="summary_2y" data-field="cum_pct" data-where="series=cash">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="cash" data-source="summary_2y" data-field="cagr_pct" data-where="series=cash">—</span> a year</div>
         <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="cash" data-source="summary_2y" data-field="real_cum_pct" data-where="series=cash">—</b></div>
         <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="cash">—</span></div>
-        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX)</div>
+        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX). Featured short-term bank CDs have typically paid similar rates.</div>
       </div>
       <div class="ga-card ga-tile" id="tile-checking-2y">
         <div class="ga-tile-label"><span class="ga-sw" data-series="checking"></span>Checking account</div>
@@ -1054,7 +1054,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -1074,7 +1074,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -1093,20 +1093,20 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       </div>
       <div class="ga-tablewrap" data-unit-panel="usd">
         <table class="ga-table" id="table-usd-2y" data-source="growth_2y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowsusd"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="pct" hidden>
         <table class="ga-table" id="table-pct-2y" data-source="cumulative_2y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowspct"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="real" hidden>
         <p class="ga-tablecap">In <span class="dash-skeleton" data-draw="pbase" data-source="growth_2y" data-field="month" data-row="0">—</span> dollars. Ends at the latest CPI month.</p>
         <table class="ga-table" id="table-real-2y" data-source="real_2y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
           <tbody data-draw="rowsreal"></tbody>
         </table>
       </div>
@@ -1163,12 +1163,12 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
         <div class="ga-tile-note">35% S&amp;P 500 / 65% Agg, rebalanced monthly</div>
       </div>
       <div class="ga-card ga-tile" id="tile-cash-1y">
-        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market</div>
+        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market/<wbr>CDs</div>
         <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="cash" data-source="summary_1y" data-field="end_value" data-where="series=cash">—</div>
         <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="cash" data-source="summary_1y" data-field="cum_pct" data-where="series=cash">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="cash" data-source="summary_1y" data-field="cagr_pct" data-where="series=cash">—</span> a year</div>
         <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="cash" data-source="summary_1y" data-field="real_cum_pct" data-where="series=cash">—</b></div>
         <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="cash">—</span></div>
-        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX)</div>
+        <div class="ga-tile-note">Vanguard Federal Money Market Fund (VMFXX). Featured short-term bank CDs have typically paid similar rates.</div>
       </div>
       <div class="ga-card ga-tile" id="tile-checking-1y">
         <div class="ga-tile-label"><span class="ga-sw" data-series="checking"></span>Checking account</div>
@@ -1212,7 +1212,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -1232,7 +1232,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
@@ -1251,20 +1251,20 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       </div>
       <div class="ga-tablewrap" data-unit-panel="usd">
         <table class="ga-table" id="table-usd-1y" data-source="growth_1y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowsusd"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="pct" hidden>
         <table class="ga-table" id="table-pct-1y" data-source="cumulative_1y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th><th data-field="cpi">CPI</th></tr></thead>
           <tbody data-draw="rowspct"></tbody>
         </table>
       </div>
       <div class="ga-tablewrap" data-unit-panel="real" hidden>
         <p class="ga-tablecap">In <span class="dash-skeleton" data-draw="pbase" data-source="growth_1y" data-field="month" data-row="0">—</span> dollars. Ends at the latest CPI month.</p>
         <table class="ga-table" id="table-real-1y" data-source="real_1y" data-row-key="month">
-          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">JPST</th></tr></thead>
           <tbody data-draw="rowsreal"></tbody>
         </table>
       </div>
@@ -1283,7 +1283,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <button type="button" class="ga-tab" data-target="r1y" aria-pressed="false">1 year</button>
     </div>
 
-  <section class="ga-period ga-rperiod" id="r20y" data-period="20y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 20 years" hidden>
+  <section class="ga-period ga-rperiod" id="r20y" data-period="20y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 20 years" hidden>
     <header id="rhead-20y">
       <h2 class="ga-ptitle">Last 20 years: risk and drawdowns</h2>
       <p class="ga-sub">Month-end values from <span class="dash-skeleton" data-draw="pstart" data-source="growth_20y" data-field="month" data-row="0">—</span> to <span class="dash-skeleton" data-draw="pend" data-source="growth_20y" data-field="month">—</span> · total returns with income reinvested</p>
@@ -1306,7 +1306,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
           <option value="acwi">MSCI ACWI</option>
           <option value="balanced">60/40 portfolio</option>
           <option value="conservative">35/65 portfolio</option>
-          <option value="cash">Cash Equivalents/Money Market</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
           <option value="checking">Checking (0.02%)</option>
           <option value="agg">Bonds (Agg)</option>
           <option value="jpst">Short-term bonds (JPST)</option>
@@ -1320,7 +1320,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
 
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>
-  <section class="ga-period ga-rperiod" id="r10y" data-period="10y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 10 years" hidden>
+  <section class="ga-period ga-rperiod" id="r10y" data-period="10y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 10 years" hidden>
     <header id="rhead-10y">
       <h2 class="ga-ptitle">Last 10 years: risk and drawdowns</h2>
       <p class="ga-sub">Month-end values from <span class="dash-skeleton" data-draw="pstart" data-source="growth_10y" data-field="month" data-row="0">—</span> to <span class="dash-skeleton" data-draw="pend" data-source="growth_10y" data-field="month">—</span> · total returns with income reinvested</p>
@@ -1343,7 +1343,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
           <option value="acwi">MSCI ACWI</option>
           <option value="balanced">60/40 portfolio</option>
           <option value="conservative">35/65 portfolio</option>
-          <option value="cash">Cash Equivalents/Money Market</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
           <option value="checking">Checking (0.02%)</option>
           <option value="agg">Bonds (Agg)</option>
           <option value="jpst">Short-term bonds (JPST)</option>
@@ -1357,7 +1357,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
 
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>
-  <section class="ga-period ga-rperiod" id="r5y" data-period="5y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 5 years">
+  <section class="ga-period ga-rperiod" id="r5y" data-period="5y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 5 years">
     <header id="rhead-5y">
       <h2 class="ga-ptitle">Last 5 years: risk and drawdowns</h2>
       <p class="ga-sub">Month-end values from <span class="dash-skeleton" data-draw="pstart" data-source="growth_5y" data-field="month" data-row="0">—</span> to <span class="dash-skeleton" data-draw="pend" data-source="growth_5y" data-field="month">—</span> · total returns with income reinvested</p>
@@ -1380,7 +1380,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
           <option value="acwi">MSCI ACWI</option>
           <option value="balanced">60/40 portfolio</option>
           <option value="conservative">35/65 portfolio</option>
-          <option value="cash">Cash Equivalents/Money Market</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
           <option value="checking">Checking (0.02%)</option>
           <option value="agg">Bonds (Agg)</option>
           <option value="jpst">Short-term bonds (JPST)</option>
@@ -1394,7 +1394,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
 
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>
-  <section class="ga-period ga-rperiod" id="r2023" data-period="2023" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Since 2023" hidden>
+  <section class="ga-period ga-rperiod" id="r2023" data-period="2023" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Since 2023" hidden>
     <header id="rhead-2023">
       <h2 class="ga-ptitle">Since 2023: risk and drawdowns</h2>
       <p class="ga-sub">Month-end values from <span class="dash-skeleton" data-draw="pstart" data-source="growth_2023" data-field="month" data-row="0">—</span> to <span class="dash-skeleton" data-draw="pend" data-source="growth_2023" data-field="month">—</span> · total returns with income reinvested</p>
@@ -1417,7 +1417,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
           <option value="acwi">MSCI ACWI</option>
           <option value="balanced">60/40 portfolio</option>
           <option value="conservative">35/65 portfolio</option>
-          <option value="cash">Cash Equivalents/Money Market</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
           <option value="checking">Checking (0.02%)</option>
           <option value="agg">Bonds (Agg)</option>
           <option value="jpst">Short-term bonds (JPST)</option>
@@ -1431,7 +1431,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
 
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>
-  <section class="ga-period ga-rperiod" id="r2y" data-period="2y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 2 years" hidden>
+  <section class="ga-period ga-rperiod" id="r2y" data-period="2y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 2 years" hidden>
     <header id="rhead-2y">
       <h2 class="ga-ptitle">Last 2 years: risk and drawdowns</h2>
       <p class="ga-sub">Month-end values from <span class="dash-skeleton" data-draw="pstart" data-source="growth_2y" data-field="month" data-row="0">—</span> to <span class="dash-skeleton" data-draw="pend" data-source="growth_2y" data-field="month">—</span> · total returns with income reinvested</p>
@@ -1454,7 +1454,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
           <option value="acwi">MSCI ACWI</option>
           <option value="balanced">60/40 portfolio</option>
           <option value="conservative">35/65 portfolio</option>
-          <option value="cash">Cash Equivalents/Money Market</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
           <option value="checking">Checking (0.02%)</option>
           <option value="agg">Bonds (Agg)</option>
           <option value="jpst">Short-term bonds (JPST)</option>
@@ -1468,7 +1468,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
 
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>
-  <section class="ga-period ga-rperiod" id="r1y" data-period="1y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 12 months" hidden>
+  <section class="ga-period ga-rperiod" id="r1y" data-period="1y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)" aria-label="Risk, Last 12 months" hidden>
     <header id="rhead-1y">
       <h2 class="ga-ptitle">Last 12 months: risk and drawdowns</h2>
       <p class="ga-sub">Month-end values from <span class="dash-skeleton" data-draw="pstart" data-source="growth_1y" data-field="month" data-row="0">—</span> to <span class="dash-skeleton" data-draw="pend" data-source="growth_1y" data-field="month">—</span> · total returns with income reinvested</p>
@@ -1491,7 +1491,7 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
           <option value="acwi">MSCI ACWI</option>
           <option value="balanced">60/40 portfolio</option>
           <option value="conservative">35/65 portfolio</option>
-          <option value="cash">Cash Equivalents/Money Market</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
           <option value="checking">Checking (0.02%)</option>
           <option value="agg">Bonds (Agg)</option>
           <option value="jpst">Short-term bonds (JPST)</option>
@@ -1513,11 +1513,12 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
       <li><b>S&amp;P 500:</b> iShares Core S&amp;P 500 ETF (IVV) total return at NAV, dividends reinvested. Tracks the index within its 0.03% fee.</li>
       <li><b>Nasdaq-100:</b> Nasdaq-100 Total Return Index (XNDX), dividends reinvested, month-end values from FRED (series NASDAQXNDX). This is the index itself with no fund fee, so a fund such as QQQ would trail it slightly.</li>
       <li><b>MSCI ACWI:</b> iShares MSCI ACWI ETF (ACWI) total return at NAV, dividends reinvested, net of fund fees. The MSCI All Country World Index covers large- and mid-cap stocks in developed and emerging markets, about 60% of it U.S. Before the fund launched in March 2008 (20-year view only), a monthly-rebalanced blend of iShares S&amp;P 500, MSCI EAFE and MSCI Emerging Markets funds (44% / 47% / 9%) stands in, adjusted so 2007 matches MSCI’s published ACWI return of 11.66%. That blend tracked the ACWI fund within about 0.3% a month in 2008–2013.</li>
+      <li><b>CDs:</b> banks’ featured short-term CDs (often 4 to 9 months) have typically paid close to money market yields. There’s no public month-by-month history of those offers, but 6-month Treasury bills, which they track, grew $100,000 to $139,044 over the 20 years, against $138,884 for VMFXX (FRED series TB6MS, held as a ladder of six bills). The average bank CD has paid far less: the FDIC national average for a 12-month CD was 1.81% in November 2026 (FRED NDR12MCD), so the CD rate you get depends on shopping for a featured or online rate.</li>
       <li><b>Checking account:</b> $100,000 left in checking earning 0.02% APY, compounded monthly, with no fees or withdrawals.</li>
       <li><b>Bonds:</b> iShares Core U.S. Aggregate Bond ETF (AGG) total return at NAV with every interest payment reinvested, which tracks the Bloomberg U.S. Aggregate Bond Index within its 0.03% fee.</li>
       <li><b>Short-term bonds (JPST):</b> JPMorgan Ultra-Short Income ETF total return with monthly income reinvested. Monthly returns from 2021 on are published figures; 2018–2020 quarterly returns are spread evenly across each quarter’s months; 2017 and the months from July 2026 on use JPMorgan’s published NAV returns (Aug/Sep 2026 split using the ICE BofA 1–3 Year U.S. Corporate index); the newest month uses the prior month’s return until JPMorgan posts it. Before its May 2017 launch (10- and 20-year views), 3-month Treasury bills stand in, so most of the 20-year JPST line is T-bills. The series matches JPMorgan’s published 3- and 5-year NAV returns within 0.05 percentage points.</li>
       <li><b>60/40 and 35/65 portfolios:</b> 60% or 35% IVV with the rest in AGG, rebalanced back to target at every month-end. No trading costs or taxes.</li>
-      <li><b>Cash Equivalents/Money Market (VMFXX):</b> actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches Vanguard’s published VMFXX return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to Vanguard’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
+      <li><b>Cash Equivalents/Money Market/CDs (VMFXX):</b> actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches Vanguard’s published VMFXX return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to Vanguard’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
       <li><b>Inflation:</b> CPI-U, all items, U.S. city average, not seasonally adjusted (BLS series CUUR0000SA0, the index behind the BLS CPI Inflation Calculator; values checked against the BLS data API). October 2025 CPI was never published because of the federal shutdown, so that month is interpolated. Each month’s CPI comes out in the middle of the next month, so the CPI line and inflation-adjusted figures can end a month before the market values.</li>
       <li><b>Buying power:</b> month-end value × CPI(start month) ÷ CPI(that month).</li>
       <li><b>Risk &amp; drawdowns:</b> a drop is the fall from the highest earlier month-end value. “Worst drop” covers the whole period; “biggest drop within the year” runs from the prior December’s value through that year. Dollar drops apply the percentage to $100,000 at the high. Return per year is the compound annual growth rate. All from month-end values, so drops that reversed within a month look smaller than they were.</li>
