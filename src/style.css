@@ -48,6 +48,12 @@
 .ga-tip-row { display: grid; grid-template-columns: 16px 1fr auto auto; gap: 8px; align-items: center; line-height: 1.6; }
 .ga-tip-row span:nth-child(3), .ga-tip-row span:nth-child(4) { text-align: right; }
 .ga-tip-row span:nth-child(4) { color: var(--cds-text-secondary); min-width: 4.2em; }
+.ga-tip-row3 { grid-template-columns: 16px minmax(0, 1fr) auto auto auto; }
+.ga-tip-row3 span:nth-child(5) { text-align: right; min-width: 4.2em; font-weight: var(--cds-font-weight-medium); }
+.ga-tip-cols { line-height: 1.25; margin: 2px 0 4px; font-size: 11px; color: var(--cds-text-secondary); align-items: end; }
+.ga-tip-cols span:nth-child(5) { max-width: 6.5em; white-space: normal; font-weight: var(--cds-font-weight-medium); }
+.ga-tip-note { margin-top: 6px; font-size: 11px; color: var(--cds-text-secondary); }
+@media (max-width: 480px) { .ga-tip-row3 { gap: 6px; font-size: 12px; } .ga-tip-row3 span:nth-child(4), .ga-tip-row3 span:nth-child(5) { min-width: 3.6em; } }
 .ga-msg { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-lg) 0; }
 .ga-details > summary { cursor: pointer; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
 .ga-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--color-border-line); border-radius: 14px; overflow: hidden; margin: var(--cds-gap-md) 0 var(--cds-gap-sm); }

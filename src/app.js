@@ -483,14 +483,28 @@ window.gaChart = function (el, cfg) {
   tip.hidden = true;
   el.appendChild(tip);
 
-  const mkRow = (k, a, b) => {
+  // The month-by-month (nominal) chart's pop-up adds a third figure: the change in buying power, i.e. the return
+  // after inflation since the start of the period (value growth divided by CPI growth).
+  const withReal = cfg.id === 'nominal' && cfg.keys.includes('cpi');
+  const mkRow = (k, a, b, c, cCls) => {
     const r = document.createElement('div');
-    r.className = 'ga-tip-row';
+    r.className = 'ga-tip-row' + (withReal ? ' ga-tip-row3' : '');
     const sw = document.createElement('span'); sw.className = 'ga-sw' + (k === 'cpi' ? ' ga-dashed' : '') + (k === 'checking' ? ' ga-dotted' : ''); sw.style.color = window.gaColor(k);
     const nm = document.createElement('span'); nm.textContent = window.gaName(k);
     const c3 = document.createElement('span'); c3.textContent = a;
     const c4 = document.createElement('span'); c4.textContent = b;
     r.append(sw, nm, c3, c4);
+    if (withReal) {
+      const c5 = document.createElement('span'); c5.textContent = c || '';
+      if (cCls) c5.className = cCls;
+      r.appendChild(c5);
+    }
+    return r;
+  };
+  const colHead = () => {
+    const r = document.createElement('div');
+    r.className = 'ga-tip-row ga-tip-row3 ga-tip-cols';
+    ['', '', 'Value', 'Total', 'Buying power/ inflation'].forEach((t) => { const s = document.createElement('span'); s.textContent = t; r.appendChild(s); });
     return r;
   };
 
@@ -506,10 +520,28 @@ window.gaChart = function (el, cfg) {
     const head = document.createElement('div');
     head.className = 'ga-tip-h';
     head.textContent = d3.utcFormat('%B %Y')(r.date) + ' month-end' + (cfg.id === 'real' ? ' · ' + baseLabel + ' dollars' : '');
+    const cpiOk = withReal && r.cpi != null && base.cpi;
     const items = shown.filter((k) => r[k] != null).sort((a, b) => r[b] - r[a])
-      .map((k) => mkRow(k, window.gaFmtUsd(r[k]), window.gaFmtPct(Math.round((r[k] / base[k] - 1) * 1000) / 10)));
+      .map((k) => {
+        let c = '', cls = '';
+        if (withReal && k !== 'cpi') {
+          if (cpiOk) {
+            const real = Math.round(((r[k] / base[k]) / (r.cpi / base.cpi) - 1) * 1000) / 10;
+            c = window.gaFmtPct(real);
+            cls = real > 0 ? 'ga-good' : real < 0 ? 'ga-bad' : '';
+          } else c = '—';
+        }
+        return mkRow(k, window.gaFmtUsd(r[k]), window.gaFmtPct(Math.round((r[k] / base[k] - 1) * 1000) / 10), c, cls);
+      });
     const missing = shown.filter((k) => r[k] == null).map((k) => mkRow(k, 'not yet released', ''));
-    tip.replaceChildren(window.gaTipClose(tip, hide), head, ...items, ...missing);
+    const note = [];
+    if (withReal && !cpiOk && shown.some((k) => k !== 'cpi')) {
+      const n = document.createElement('div');
+      n.className = 'ga-tip-note';
+      n.textContent = 'Buying power shows once this month’s CPI is released.';
+      note.push(n);
+    }
+    tip.replaceChildren(window.gaTipClose(tip, hide), head, ...(withReal ? [colHead()] : []), ...items, ...missing, ...note);
     tip.hidden = false;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
     let left = px + 14;
