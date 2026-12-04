@@ -5,7 +5,7 @@ SERIES = [
   ('acwi', 'MSCI ACWI', 'MSCI ACWI', 'Global stocks, U.S. and international', False),
   ('balanced', '60/40 portfolio', '60/40 portfolio', '60% S&amp;P 500 / 40% Agg, rebalanced monthly', False),
   ('conservative', '35/65 portfolio', '35/65 portfolio', '35% S&amp;P 500 / 65% Agg, rebalanced monthly', False),
-  ('cash', 'Cash (VMFXX)', 'Cash (VMFXX)', 'Vanguard Federal Money Market', False),
+  ('cash', 'Cash Equivalents/<wbr>Money Market', 'Cash Equivalents/<wbr>Money Market', 'Vanguard Federal Money Market Fund (VMFXX)', False),
   ('checking', 'Checking account', 'Checking (0.02% APY)', 'Earning 0.02% APY, compounded monthly', False),
   ('agg', 'Bonds (Bloomberg U.S. Agg)', 'Bonds (Bloomberg U.S. Agg)', 'Investment-grade U.S. bonds', False),
   ('jpst', 'Short-term bonds (JPST)', 'Short-term bonds (JPST)', 'JPMorgan Ultra-Short Income ETF', False),
@@ -21,7 +21,7 @@ PERIODS = [
   ('1y', 'Last 12 months', 'Nov 30, 2025 to Nov 30, 2026', 'from November 2025 to November 2026', 'Nov 2025'),
 ]
 DEFAULT = '5y'
-TH = {'sp500': 'S&amp;P 500', 'nasdaq': 'Nasdaq-100', 'acwi': 'MSCI ACWI', 'balanced': '60/40', 'conservative': '35/65', 'cash': 'Cash', 'checking': 'Checking', 'agg': 'Bonds', 'jpst': 'JPST', 'cpi': 'CPI'}
+TH = {'sp500': 'S&amp;P 500', 'nasdaq': 'Nasdaq-100', 'acwi': 'MSCI ACWI', 'balanced': '60/40', 'conservative': '35/65', 'cash': 'Cash Eq./Money Market', 'checking': 'Checking', 'agg': 'Bonds', 'jpst': 'JPST', 'cpi': 'CPI'}
 
 def mark(p, draw, k, field, tag='span', cls='dash-skeleton'):
     return f'<{tag} class="{cls}" data-draw="{draw}" data-series="{k}" data-source="summary_{p}" data-field="{field}" data-where="series={k}">—</{tag}>'
@@ -129,7 +129,7 @@ for p, title, rng, aria, base in PERIODS:
 
 tabs = '\n'.join(f'      <button type="button" class="ga-tab" data-target="p{p}" aria-pressed="{"true" if p == DEFAULT else "false"}">{ {"20y": "20 years", "10y": "10 years", "5y": "5 years", "2023": "Since 2023", "2y": "2 years", "1y": "1 year"}[p] }</button>' for p, *_ in PERIODS)
 
-NAMES = 'sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash (VMFXX)|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)'
+NAMES = 'sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)'
 OPTS = '\n'.join(f'          <option value="{k}"{" selected" if k == "sp500" else ""}>{n}</option>' for k, n in [x.split(':', 1) for x in NAMES.split('|')])
 rsections = []
 for p, title, rng, aria, base in PERIODS:
@@ -206,7 +206,7 @@ html = f'''<meta name="dash-one-writer">
       <li><b>Bonds:</b> iShares Core U.S. Aggregate Bond ETF (AGG) total return at NAV with every interest payment reinvested, which tracks the Bloomberg U.S. Aggregate Bond Index within its 0.03% fee.</li>
       <li><b>Short-term bonds (JPST):</b> JPMorgan Ultra-Short Income ETF total return with monthly income reinvested. Monthly returns from 2021 on are published figures; 2018–2020 quarterly returns are spread evenly across each quarter’s months; 2017 and the months from July 2026 on use JPMorgan’s published NAV returns (Aug/Sep 2026 split using the ICE BofA 1–3 Year U.S. Corporate index); the newest month uses the prior month’s return until JPMorgan posts it. Before its May 2017 launch (10- and 20-year views), 3-month Treasury bills stand in, so most of the 20-year JPST line is T-bills. The series matches JPMorgan’s published 3- and 5-year NAV returns within 0.05 percentage points.</li>
       <li><b>60/40 and 35/65 portfolios:</b> 60% or 35% IVV with the rest in AGG, rebalanced back to target at every month-end. No trading costs or taxes.</li>
-      <li><b>Cash (VMFXX):</b> actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches Vanguard’s published VMFXX return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to Vanguard’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
+      <li><b>Cash Equivalents/Money Market (VMFXX):</b> actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches Vanguard’s published VMFXX return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to Vanguard’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
       <li><b>Inflation:</b> CPI-U, all items, U.S. city average, not seasonally adjusted (BLS series CUUR0000SA0, the index behind the BLS CPI Inflation Calculator; values checked against the BLS data API). October 2025 CPI was never published because of the federal shutdown, so that month is interpolated. Each month’s CPI comes out in the middle of the next month, so the CPI line and inflation-adjusted figures can end a month before the market values.</li>
       <li><b>Buying power:</b> month-end value × CPI(start month) ÷ CPI(that month).</li>
       <li><b>Risk &amp; drawdowns:</b> a drop is the fall from the highest earlier month-end value. “Worst drop” covers the whole period; “biggest drop within the year” runs from the prior December’s value through that year. Dollar drops apply the percentage to $100,000 at the high. Return per year is the compound annual growth rate. All from month-end values, so drops that reversed within a month look smaller than they were.</li>

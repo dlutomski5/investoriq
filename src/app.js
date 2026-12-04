@@ -270,7 +270,7 @@
     b(worst.series, 'cum_pct', window.gaFmtPct(worst.cum_pct));
     t('). Through ' + window.gaFmtMonth(cpi.end_month) + ', the latest CPI month, prices rose ');
     b('cpi', 'cum_pct', d3.format('.1f')(cpi.cum_pct) + '%');
-    t(' while cash earned ');
+    t(' while ' + window.gaName('cash') + ' earned ');
     b('cash', 'pct_through_cpi_month', d3.format('.1f')(cash.pct_through_cpi_month) + '%');
     const diff = cash.pct_through_cpi_month - cpi.cum_pct;
     t(Math.abs(diff) < 0.5 ? ', roughly keeping pace with inflation.' : diff > 0 ? ', staying ahead of inflation.' : diff > -5 ? ', slightly behind inflation.' : ', well behind inflation.');
@@ -519,13 +519,13 @@ dash.draw('chart', (el) => window.gaChart(el, {
   id: 'nominal',
   kind: 'growth',
   keys: ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst', 'cpi'],
-  aria: 'Line chart of the value of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash (VMFXX), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index, short-term bonds (JPST), and CPI inflation,',
+  aria: 'Line chart of the value of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (the VMFXX money market fund), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index, short-term bonds (JPST), and CPI inflation,',
 }));
 dash.draw('realchart', (el) => window.gaChart(el, {
   id: 'real',
   kind: 'real',
   keys: ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst'],
-  aria: 'Line chart of the inflation-adjusted buying power of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash (VMFXX), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index and short-term bonds (JPST), with a break-even line at $100,000,',
+  aria: 'Line chart of the inflation-adjusted buying power of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (the VMFXX money market fund), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index and short-term bonds (JPST), with a break-even line at $100,000,',
 }));
 
 // ---------------- Risk & drawdowns ----------------
@@ -559,6 +559,7 @@ dash.draw('realchart', (el) => window.gaChart(el, {
           series: k,
           worst_drop_pct: Math.round(worst * 1000) / 10,
           worst_drop_usd: Math.round(worst * 1000) * 100 || 0,
+          trough_value_usd: 100000 + (Math.round(worst * 1000) * 100 || 0),
           peak_month: wPeak,
           trough_month: wTrough,
           recovery_month: recovered,
@@ -717,7 +718,16 @@ dash.draw('realchart', (el) => window.gaChart(el, {
       rv.className = 'gr-val';
       right.append(rb, rv);
       if (infl != null && infl > 0) right.appendChild(inflSeg(infl / scale));
-      grid.append(name, left, right);
+      let leftCell = left;
+      if (r.worst_drop_pct < 0) {
+        leftCell = document.createElement('div');
+        leftCell.className = 'gr-leftcol';
+        const path = document.createElement('span');
+        path.className = 'gr-path';
+        path.append('$100,000 → ', mark('risk_' + p, 'trough_value_usd', 'series=' + r.series, window.gaFmtUsd(r.trough_value_usd)));
+        leftCell.append(left, path);
+      }
+      grid.append(name, leftCell, right);
     });
     if (infl != null && infl > 0) {
       const sp = document.createElement('div');
@@ -786,7 +796,7 @@ dash.draw('realchart', (el) => window.gaChart(el, {
     t(' a year. ');
     const cash = by.cash;
     if (infl != null) {
-      t(cash.worst_drop_pct === 0 ? 'Cash never dropped, but at ' : 'Cash earned ');
+      t(nm.cash + (cash.worst_drop_pct === 0 ? ' never dropped, but at ' : ' earned '));
       parts.push(mark(src, 'ann_return_pct', 'series=cash', fmtPct(cash.ann_return_pct)));
       t(' a year' + (cash.worst_drop_pct === 0 ? ' it ' : ', which ') + (cash.ann_return_pct >= infl ? 'kept up with' : 'trailed') + ' inflation of ');
       parts.push(mark('summary_' + p, 'cagr_pct', 'series=cpi', fmtPct(infl)));
