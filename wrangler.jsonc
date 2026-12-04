@@ -1,0 +1,10 @@
+// Cloudflare Worker that serves the static site in ./public at investoriq.win.
+// Cloudflare builds and deploys this repo on every push (Workers Builds); there is no build step there:
+// public/index.html is built locally by build.py and committed.
+{
+  "name": "investoriq",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
