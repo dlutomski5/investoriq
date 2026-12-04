@@ -49,10 +49,10 @@ def tiles(p, base):
 def legend(p, chart):
     out = []
     for k, _, name, _, dashed in SERIES:
-        if chart == 'real' and k == 'cpi':
+        if chart != 'nominal' and k == 'cpi':
             continue
         out.append(f'      <button type="button" class="ga-leg" data-chart="{chart}" data-series="{k}" aria-pressed="true"><span class="ga-sw{" ga-dashed" if dashed else ""}" data-series="{k}"></span><span class="ga-leg-name">{name}</span></button>')
-    if chart == 'real':
+    if chart != 'nominal':
         out.append('      <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>')
     return '\n'.join(out)
 
@@ -96,6 +96,17 @@ for p, title, rng, aria, base in PERIODS:
       </div>
       <div class="ga-axcap"><span>USD buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_{p}" data-field="month" data-row="0">—</span> dollars)</span><span>Real gain / loss</span></div>
       <div class="ga-chart dash-skeleton" id="real-chart-{p}" data-draw="realchart" data-source="real_{p}"></div>
+    </div>
+
+    <div class="ga-card" id="tax-chart-card-{p}">
+      <h3 class="ga-h2">After taxes and inflation</h3>
+      <p class="ga-sectake dash-skeleton" id="tax-takeaway-{p}" data-draw="taxtake">—</p>
+      <p class="ga-note">What $100,000 would be worth if sold at each month-end, after paying a 20% effective tax rate on any gain (losses aren’t taxed), in <span class="dash-skeleton" data-draw="pbase" data-source="growth_{p}" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment beat both taxes and inflation.</p>
+      <div class="ga-legend" id="legend-aftertax-{p}" role="group" aria-label="Show or hide lines">
+{legend(p, 'aftertax')}
+      </div>
+      <div class="ga-axcap"><span>After-tax buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_{p}" data-field="month" data-row="0">—</span> dollars)</span><span>After-tax real gain / loss</span></div>
+      <div class="ga-chart dash-skeleton" id="tax-chart-{p}" data-draw="taxchart" data-source="aftertax_{p}"></div>
     </div>
 
     <details class="ga-card ga-details" id="monthly-values-{p}">
@@ -210,6 +221,7 @@ html = f'''<meta name="dash-one-writer">
       <li><b>Cash Equivalents/Money Market/CDs (VMFXX):</b> actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches Vanguard’s published VMFXX return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to Vanguard’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
       <li><b>Inflation:</b> CPI-U, all items, U.S. city average, not seasonally adjusted (BLS series CUUR0000SA0, the index behind the BLS CPI Inflation Calculator; values checked against the BLS data API). October 2025 CPI was never published because of the federal shutdown, so that month is interpolated. Each month’s CPI comes out in the middle of the next month, so the CPI line and inflation-adjusted figures can end a month before the market values.</li>
       <li><b>Buying power:</b> month-end value × CPI(start month) ÷ CPI(that month).</li>
+      <li><b>After taxes and inflation:</b> the month-end value less 20% of any gain over the starting $100,000, as if sold that month (no tax on losses, and no credit for them), then adjusted for inflation like the buying-power chart. A simplification: interest from cash, CDs and bonds is usually taxed every year as ordinary income, often above 20%, and stock dividends are taxed yearly too, so real-world results for those can be somewhat lower; retirement accounts are taxed differently.</li>
       <li><b>Risk &amp; drawdowns:</b> a drop is the fall from the highest earlier month-end value. “Worst drop” covers the whole period; “biggest drop within the year” runs from the prior December’s value through that year. Dollar drops apply the percentage to $100,000 at the high. Return per year is the compound annual growth rate. All from month-end values, so drops that reversed within a month look smaller than they were.</li>
       <li><b>Updates:</b> refreshed automatically around the 16th of each month, after the prior month’s CPI is released.</li>
       <li>Past performance does not predict future returns.</li>

@@ -39,12 +39,12 @@
   document.querySelectorAll('.ga-leg[data-series]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const k = btn.getAttribute('data-series');
-      const chart = btn.getAttribute('data-chart') === 'real' ? 'real' : 'nominal';
+      const chart = btn.getAttribute('data-chart') || 'nominal';
       const set = window.gaHiddenSet(window.gaPeriod(btn), chart);
       const on = btn.getAttribute('aria-pressed') === 'true';
       btn.setAttribute('aria-pressed', on ? 'false' : 'true');
       if (on) set.add(k); else set.delete(k);
-      dash.draw(chart === 'real' ? 'realchart' : 'chart');
+      dash.draw({ real: 'realchart', aftertax: 'taxchart' }[chart] || 'chart');
     });
   });
 
@@ -170,6 +170,25 @@
       return growth.filter((r) => num(r.cpi) != null).map((r) => {
         const o = { month: r.month };
         keys.forEach((k) => { o[k] = num(r[k]) == null ? null : Math.round(num(r[k]) * cpi0 / num(r.cpi)); });
+        return o;
+      });
+    },
+  });
+  dash.calc('aftertax_' + p, {
+    inputs: ['growth_' + p],
+    title: 'After a 20% tax on gains and inflation, by month, ' + label,
+    description: 'What $100K would be worth if sold at each month-end: the value less a 20% effective tax on any gain over the start (no tax on losses), then times CPI at the start divided by CPI that month, in start-month dollars. Ends at the latest CPI month.',
+    fn: (growth) => {
+      const num = (v) => (v == null || v === '' ? null : +v);
+      const keys = ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst'];
+      const tax = 0.2;
+      const cpi0 = num(growth[0].cpi);
+      return growth.filter((r) => num(r.cpi) != null).map((r) => {
+        const o = { month: r.month };
+        keys.forEach((k) => {
+          const v = num(r[k]), b = num(growth[0][k]);
+          o[k] = v == null ? null : Math.round((v - tax * Math.max(0, v - b)) * cpi0 / num(r.cpi));
+        });
         return o;
       });
     },
@@ -430,8 +449,8 @@ window.gaChart = function (el, cfg) {
 
   svg.append('line').attr('x1', M.left).attr('x2', M.left + iw).attr('y1', y(100000)).attr('y2', y(100000))
     .style('stroke', 'var(--cds-chart-reference)')
-    .attr('stroke-width', cfg.id === 'real' ? 2 : 1)
-    .attr('stroke-dasharray', cfg.id === 'real' ? '6 4' : '3 3');
+    .attr('stroke-width', cfg.id !== 'nominal' ? 2 : 1)
+    .attr('stroke-dasharray', cfg.id !== 'nominal' ? '6 4' : '3 3');
 
   svg.append('g').attr('transform', `translate(${M.left},0)`)
     .call(d3.axisLeft(y).tickValues(yTicks).tickFormat(fmtUsdShort).tickSizeOuter(0))
@@ -519,7 +538,7 @@ window.gaChart = function (el, cfg) {
     });
     const head = document.createElement('div');
     head.className = 'ga-tip-h';
-    head.textContent = d3.utcFormat('%B %Y')(r.date) + ' month-end' + (cfg.id === 'real' ? ' · ' + baseLabel + ' dollars' : '');
+    head.textContent = d3.utcFormat('%B %Y')(r.date) + ' month-end' + (cfg.id === 'real' ? ' · ' + baseLabel + ' dollars' : cfg.id === 'aftertax' ? ' · after tax, in ' + baseLabel + ' dollars' : '');
     const cpiOk = withReal && r.cpi != null && base.cpi;
     const items = shown.filter((k) => r[k] != null).sort((a, b) => r[b] - r[a])
       .map((k) => {
@@ -576,6 +595,50 @@ dash.draw('realchart', (el) => window.gaChart(el, {
   keys: ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst'],
   aria: 'Line chart of the inflation-adjusted buying power of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (the VMFXX money market fund), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index and short-term bonds (JPST), with a break-even line at $100,000,',
 }));
+dash.draw('taxchart', (el) => window.gaChart(el, {
+  id: 'aftertax',
+  kind: 'aftertax',
+  keys: ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst'],
+  aria: 'Line chart of what $100,000 would be worth after a 20% tax on gains and adjusted for inflation, if sold at each month-end, for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (the VMFXX money market fund), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index and short-term bonds (JPST), with a break-even line at $100,000,',
+}));
+dash.draw('taxtake', (el) => {
+  const p = window.gaPeriod(el);
+  const d = dash.data('aftertax_' + p);
+  if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+  if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) {
+    el.textContent = d.status === 'error' ? 'The data couldn’t be loaded.' : '—';
+    return;
+  }
+  const last = d.data[d.data.length - 1];
+  const keys = window.gaKeys.filter((k) => k !== 'cpi' && last[k] != null);
+  const sorted = keys.slice().sort((x, y) => last[y] - last[x]);
+  const best = sorted[0];
+  const losers = sorted.filter((k) => last[k] < 100000);
+  const src = 'aftertax_' + p, where = 'month=' + last.month;
+  const parts = [];
+  const t = (s) => parts.push(document.createTextNode(s));
+  const b = (k, text) => {
+    const n = document.createElement('b');
+    n.setAttribute('data-source', src); n.setAttribute('data-field', k); n.setAttribute('data-where', where);
+    n.textContent = text; parts.push(n);
+  };
+  const pct = (v) => window.gaFmtPct(Math.round((v / 100000 - 1) * 1000) / 10);
+  t('Selling at the end of ' + window.gaFmtMonth(last.month) + ' and paying 20% tax on the gain, ' + window.gaName(best) + ' would leave ');
+  b(best, window.gaFmtUsd(last[best]));
+  t(' in ' + window.gaBase(el) + ' dollars (' + pct(last[best]) + ' after taxes and inflation).');
+  if (losers.length) {
+    t(' ' + losers.length + ' of ' + keys.length + ' would leave less buying power than the $100,000 they started with: ');
+    losers.forEach((k, i) => {
+      if (i) t(i === losers.length - 1 ? (losers.length > 2 ? ', and ' : ' and ') : ', ');
+      t(window.gaName(k) + ' ');
+      b(k, window.gaFmtUsd(last[k]));
+    });
+    t('.');
+  } else {
+    t(' Every option stayed ahead of taxes and inflation.');
+  }
+  el.replaceChildren(...parts);
+});
 
 // ---------------- Risk & drawdowns ----------------
 ['20y', '10y', '5y', '2023', '2y', '1y'].forEach((p) => {
