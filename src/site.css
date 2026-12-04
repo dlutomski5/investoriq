@@ -1,0 +1,111 @@
+/* InvestorIQ site layer: brand, type and layout on top of the shared dashboard styles (src/style.css).
+   Website only; the Claude dashboard artifact does not use this file. */
+
+@font-face { font-family: "Source Serif 4"; src: url("/fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  /* palette: ink blue on cool paper, one verdigris accent (the patina on old coins) */
+  --iq-paper: #F3F5F8; --iq-panel: #FFFFFF; --iq-ink: #13233A; --iq-slate: #5A6A7E; --iq-line: #DBE1E9; --iq-accent: #2E7F6F;
+  --font-anthropic-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 13px; --cds-font-size-body: 15.5px; --cds-font-size-heading: 19px; --cds-font-size-title: 30px;
+  --cds-font-weight-medium: 600;
+  --color-fg: var(--iq-ink); --color-fg-muted: var(--iq-slate); --color-bg: var(--iq-paper); --color-panel: var(--iq-panel);
+  --color-border-line: var(--iq-line); --color-ok: #1B7A4B; --color-bad: #B3261E;
+  --cds-text-secondary: var(--iq-slate); --cds-chart-grid: #E8ECF1; --cds-chart-axis: #C3CCD7; --cds-chart-reference: #7D8A9B;
+  --cds-surface-popover: #FFFFFF; --cds-border: var(--iq-line); --cds-shadow-popover: 0 6px 24px rgba(19, 35, 58, .14);
+  --cds-radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --iq-paper: #0C1524; --iq-panel: #111D30; --iq-ink: #E8EEF5; --iq-slate: #97A6B9; --iq-line: #233249; --iq-accent: #6CC0AC;
+    --color-ok: #4CC38A; --color-bad: #F28B82;
+    --cds-chart-grid: #1B293E; --cds-chart-axis: #34465F; --cds-chart-reference: #8C9BB0;
+    --cds-surface-popover: #16243A; --cds-shadow-popover: 0 6px 24px rgba(0, 0, 0, .5);
+  }
+}
+
+html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); line-height: 1.5; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+#dash-root { max-width: 1180px; padding: 0 24px 56px; }
+:focus-visible { outline: 2px solid var(--iq-accent); outline-offset: 2px; }
+
+/* masthead */
+.iq-mast { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 18px; border-bottom: 1px solid var(--iq-line); margin-bottom: 40px; }
+.iq-brand { display: inline-flex; color: var(--iq-ink); text-decoration: none; border-radius: 6px; }
+.iq-brand svg { display: block; height: 34px; width: auto; }
+.iq-updated { margin: 0; font-size: var(--cds-font-size-caption); color: var(--iq-slate); text-align: right; }
+
+/* page heading */
+.ga { gap: 28px; }
+.ga-top { gap: 14px; }
+.ga-title { font-size: clamp(32px, 5.2vw, 52px); font-weight: 420; line-height: 1.06; letter-spacing: -0.018em; max-width: 15em; font-variation-settings: "opsz" 60; text-wrap: balance; }
+.ga-top > .ga-sub { font-size: 16.5px; color: var(--iq-slate); max-width: 38em; margin: 0; }
+
+/* Returns / Risk: the page's two sections, as underlined tabs on a full-width rule */
+.ga-tabs.ga-viewtabs { display: flex; align-self: stretch; gap: 28px; border: 0; border-bottom: 1px solid var(--iq-line); border-radius: 0; overflow: visible; margin-top: 14px; background: none; }
+.ga-viewtabs .ga-tab { padding: 10px 0 12px; margin-bottom: -1px; border-bottom: 2px solid transparent; font-size: 16px; font-weight: 500; color: var(--iq-slate); background: none; }
+.ga-viewtabs .ga-tab:hover { color: var(--iq-ink); }
+.ga-viewtabs .ga-tab[aria-pressed="true"] { color: var(--iq-ink); border-bottom-color: var(--iq-accent); background: none; font-weight: 600; }
+
+/* time periods: a quiet segmented control, the chosen period filled in ink */
+.ga-tabs { border-radius: 8px; border-color: var(--iq-line); background: var(--iq-panel); }
+.ga-tab { font-size: 14px; padding: 7px 15px; color: var(--iq-slate); }
+.ga-tab:hover { color: var(--iq-ink); }
+.ga-tab[aria-pressed="true"] { background-color: var(--iq-ink); color: var(--iq-paper); font-weight: 500; }
+.ga-view { gap: 28px; }
+.ga-period { gap: 24px; }
+
+/* section heads inside a period */
+.ga-ptitle { font-size: 28px; font-weight: 450; letter-spacing: -0.01em; font-variation-settings: "opsz" 40; }
+.ga-period > header .ga-sub { margin-top: 4px; }
+.ga-h2 { font-family: var(--font-anthropic-serif); font-size: 21px; font-weight: 500; letter-spacing: -0.005em; font-variation-settings: "opsz" 32; }
+.ga-take, .ga-sectake { font-size: 16px; line-height: 1.6; max-width: 46em; }
+.ga-note, .ga-tiles-cap, .ga-tablecap { line-height: 1.55; max-width: 56em; }
+
+/* cards: hairline borders, no shadows; tiles a step smaller than sections */
+.ga-card { border-radius: 10px; padding: 22px 24px; }
+.ga-tiles { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.ga-tile { border-radius: 8px; padding: 16px 16px 18px; gap: 6px; }
+.ga-tile-label { font-size: 13.5px; font-weight: 500; }
+.ga-tile-val { font-size: 30px; font-weight: 450; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; font-variation-settings: "opsz" 36; margin: 2px 0 4px; }
+.ga-tile-note { line-height: 1.45; margin-top: 2px; }
+
+/* legend chips, segment buttons, selects */
+.ga-leg, .ga-leg-static { border-radius: 6px; padding: 4px 10px; }
+.ga-seg { border-radius: 8px; }
+.ga-segbtn[aria-pressed="true"] { background-color: var(--iq-ink); color: var(--iq-paper); }
+.dash-select { border-radius: 6px; border-color: var(--iq-line); font-family: var(--font-anthropic-sans); }
+.ga-details > summary { font-family: var(--font-anthropic-serif); font-size: 18px; font-weight: 500; }
+.ga-table th, .ga-table td { border-bottom-color: var(--iq-line); }
+
+/* footer */
+.ga-disclaimer { max-width: 52em; margin-top: 8px; }
+.iq-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--iq-line); font-size: var(--cds-font-size-caption); color: var(--iq-slate); }
+.iq-foot p { margin: 0; }
+.iq-foot-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--iq-ink); font-family: var(--font-anthropic-serif); font-size: 15px; }
+.iq-foot-brand svg { width: 20px; height: 20px; }
+
+@media (max-width: 640px) {
+  #dash-root { padding: 0 16px 40px; }
+  .iq-mast { padding: 16px 0 14px; margin-bottom: 28px; }
+  .iq-brand svg { height: 28px; }
+  .iq-updated { font-size: 12px; max-width: 11em; }
+  .ga { gap: 22px; }
+  .ga-top > .ga-sub { font-size: 15.5px; }
+  .ga-tabs.ga-viewtabs { gap: 22px; }
+  .ga-tabs:not(.ga-viewtabs) { display: grid; grid-template-columns: repeat(3, 1fr); align-self: stretch; }
+  .ga-tabs:not(.ga-viewtabs) .ga-tab { padding: 9px 6px; text-align: center; }
+  .ga-tabs:not(.ga-viewtabs) .ga-tab:nth-child(-n+3) { border-bottom: 1px solid var(--iq-line); }
+  .ga-tabs:not(.ga-viewtabs) .ga-tab:not(:nth-child(3n+1)) { border-left: 1px solid var(--iq-line); }
+  .ga-card { padding: 18px 16px; }
+  .ga-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ga-tile { padding: 14px 12px 16px; }
+  .ga-tile-val { font-size: 25px; }
+  .ga-ptitle { font-size: 24px; }
+}
+@media print {
+  .iq-mast, .iq-foot { border-color: #ccc; }
+}

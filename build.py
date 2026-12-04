@@ -12,6 +12,8 @@ SERIES = ('sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checki
 
 page = (R / 'src/index.html').read_text(encoding='utf-8')
 css = (R / 'src/style.css').read_text(encoding='utf-8')
+site_css = (R / 'src/site.css').read_text(encoding='utf-8')
+logo = json.loads((R / 'tools/logo_parts.json').read_text())
 app = (R / 'src/app.js').read_text(encoding='utf-8')
 d3js = (R / 'vendor/d3.min.js').read_text(encoding='utf-8')
 
@@ -134,11 +136,30 @@ start = r"""
 })();
 """
 
-foot = f'\n<p class="ga-foot">Data through {month_end(end)} (CPI through {month_name(cpi_end)}). Updated monthly.</p>\n'
+def lockup_svg():
+    """The InvestorIQ lockup, inline so it follows the page's light/dark colours."""
+    return (f'<svg viewBox="{logo["viewBox"]}" width="{logo["width"]}" height="{logo["height"]}" aria-hidden="true">'
+            f'<path d="{logo["ring"]}" fill="none" stroke="currentColor" stroke-width="{logo["stroke"]}"/>'
+            f'<path d="{logo["tail"]}" fill="none" stroke="currentColor" stroke-width="{logo["stroke"]}" stroke-linecap="round"/>'
+            f'<g style="fill:var(--iq-accent)">{logo["bars"]}</g>'
+            f'<path transform="{logo["investor_transform"]}" d="{logo["investor"]}" fill="currentColor"/>'
+            f'<path transform="{logo["iq_transform"]}" d="{logo["iq"]}" fill="currentColor"/></svg>')
+
+def mark_svg():
+    return (f'<svg viewBox="0 0 44 48" aria-hidden="true">'
+            f'<path d="{logo["ring"]}" fill="none" stroke="currentColor" stroke-width="{logo["stroke"]}"/>'
+            f'<path d="{logo["tail"]}" fill="none" stroke="currentColor" stroke-width="{logo["stroke"]}" stroke-linecap="round"/>'
+            f'<g style="fill:var(--iq-accent)">{logo["bars"]}</g></svg>')
+
+mast = (f'<header class="iq-mast"><a class="iq-brand" href="/" aria-label="InvestorIQ home">{lockup_svg()}</a>'
+        f'<p class="iq-updated">Updated monthly. Latest data: {month_end(end)}</p></header>\n')
+foot = (f'\n<footer class="iq-foot"><span class="iq-foot-brand">{mark_svg()}InvestorIQ</span>'
+        f'<p>Data through {month_end(end)} (CPI through {month_name(cpi_end)}). Updated monthly.</p>'
+        f'<p>© {end[:4]} InvestorIQ</p></footer>\n')
 
 desc = ('How $100,000 grew over 1 to 20 years in the S&amp;P 500, Nasdaq-100, world stocks, 60/40 and 35/65 portfolios, '
         'bonds, cash and a checking account, next to inflation, with the worst drops along the way. Updated monthly.')
-title = 'InvestorIQ · Growth of $100,000: stocks, bonds, cash and inflation'
+title = 'InvestorIQ | Growth of $100,000: stocks, bonds, cash and inflation'
 
 html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -149,8 +170,11 @@ html = f"""<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1524" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="InvestorIQ">
 <meta property="og:title" content="{title}">
@@ -161,11 +185,12 @@ html = f"""<!DOCTYPE html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>{tokens}
-{css}</style>
+{css}
+{site_css}</style>
 </head>
 <body>
 <div id="dash-root">
-{body}{foot}</div>
+{mast}{body}{foot}</div>
 <script>{d3js}</script>
 <script>{data_js}</script>
 <script>{shim}</script>
