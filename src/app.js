@@ -8,6 +8,23 @@
   window.gaBase = (el) => { const d = dash.data('growth_' + window.gaPeriod(el)); return d.status === 'ok' && d.data.length ? window.gaFmtMonth(d.data[0].month) : ''; };
   const PAL = ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'agg', 'jpst'];
   window.gaColor = (k) => (k === 'cpi' ? 'var(--color-fg)' : k === 'checking' ? 'var(--color-fg-muted)' : dash.colors[PAL.indexOf(k) % dash.colors.length]);
+  // Close button for chart pop-ups (shown on touch screens); a tap outside the chart or Esc also closes them.
+  window.gaTipClose = (tip, hide) => {
+    tip._hide = hide;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ga-tip-x';
+    b.setAttribute('aria-label', 'Close');
+    b.textContent = '×';
+    b.addEventListener('pointerdown', (e) => e.stopPropagation());
+    b.addEventListener('click', (e) => { e.stopPropagation(); hide(); });
+    return b;
+  };
+  const closeTips = (except) => document.querySelectorAll('.ga-tip').forEach((t) => {
+    if (!t.hidden && t._hide && !(except && t.parentNode && t.parentNode.contains(except))) t._hide();
+  });
+  document.addEventListener('pointerdown', (e) => closeTips(e.target));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTips(null); });
   window.gaName = (k) => {
     const el = document.querySelector('.ga-leg[data-series="' + k + '"] .ga-leg-name');
     return el ? el.textContent : k;
@@ -492,7 +509,7 @@ window.gaChart = function (el, cfg) {
     const items = shown.filter((k) => r[k] != null).sort((a, b) => r[b] - r[a])
       .map((k) => mkRow(k, window.gaFmtUsd(r[k]), window.gaFmtPct(Math.round((r[k] / base[k] - 1) * 1000) / 10)));
     const missing = shown.filter((k) => r[k] == null).map((k) => mkRow(k, 'not yet released', ''));
-    tip.replaceChildren(head, ...items, ...missing);
+    tip.replaceChildren(window.gaTipClose(tip, hide), head, ...items, ...missing);
     tip.hidden = false;
     const tw = tip.offsetWidth, th = tip.offsetHeight;
     let left = px + 14;
@@ -898,7 +915,7 @@ dash.draw('realchart', (el) => window.gaChart(el, {
       l1.textContent = 'Return for the year: ' + fmtPct(r.ret_pct);
       const l2 = document.createElement('div');
       l2.textContent = 'Biggest drop within the year: ' + (r.drop_pct < 0 ? fmtPct(r.drop_pct) + ' (' + fmtLoss(r.drop_usd) + ' on $100,000)' : 'none');
-      tip.replaceChildren(head, l1, l2);
+      tip.replaceChildren(window.gaTipClose(tip, hide), head, l1, l2);
       tip.hidden = false;
       const tw = tip.offsetWidth;
       let left = x(r.year) + bw + 10;
@@ -906,6 +923,7 @@ dash.draw('realchart', (el) => window.gaChart(el, {
       tip.style.left = Math.max(0, left) + 'px';
       tip.style.top = M.top + 'px';
     }
+    function hide() { tip.hidden = true; focus.style('display', 'none'); }
     svg.append('rect').attr('x', M.left).attr('y', M.top).attr('width', W - M.left - M.right).attr('height', H - M.top - M.bottom)
       .attr('fill', 'transparent').style('touch-action', 'pan-y')
       .on('pointermove pointerdown', (ev) => {
@@ -913,7 +931,7 @@ dash.draw('realchart', (el) => window.gaChart(el, {
         const i = Math.max(0, Math.min(rows.length - 1, Math.floor((mx - M.left - x.paddingOuter() * step) / step)));
         show(rows[i]);
       })
-      .on('pointerleave', (ev) => { if (ev.pointerType === 'mouse') { tip.hidden = true; focus.style('display', 'none'); } });
+      .on('pointerleave', (ev) => { if (ev.pointerType === 'mouse') hide(); });
   });
 
   dash.draw('yeartake', (el) => {

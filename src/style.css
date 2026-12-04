@@ -41,7 +41,10 @@
 .ga-grid line { stroke: var(--cds-chart-grid); }
 .ga-grid .domain { display: none; }
 .ga-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; min-width: 200px; z-index: 2; }
-.ga-tip-h { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; }
+.ga-tip-h { font-weight: var(--cds-font-weight-medium); margin-bottom: 4px; padding-right: 28px; }
+.ga-tip-x { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--cds-text-secondary); font: inherit; font-size: 22px; line-height: 1; cursor: pointer; pointer-events: auto; }
+.ga-tip-x:hover, .ga-tip-x:focus-visible { background: var(--cds-chart-grid); color: var(--color-fg); }
+@media (hover: hover) and (pointer: fine) { .ga-tip-x { display: none; } .ga-tip-h { padding-right: 0; } }
 .ga-tip-row { display: grid; grid-template-columns: 16px 1fr auto auto; gap: 8px; align-items: center; line-height: 1.6; }
 .ga-tip-row span:nth-child(3), .ga-tip-row span:nth-child(4) { text-align: right; }
 .ga-tip-row span:nth-child(4) { color: var(--cds-text-secondary); min-width: 4.2em; }
