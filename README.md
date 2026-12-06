@@ -1,7 +1,7 @@
 # InvestorIQ — investoriq.win
 
 How $100,000 grew over 20 years, 10 years, 5 years, since 2023, 2 years and 1 year in the S&P 500, Nasdaq-100, MSCI ACWI,
-60/40 and 35/65 portfolios, cash (VMFXX), a 0.02% checking account, the Bloomberg U.S. Agg and JPST, next to CPI inflation,
+60/40 and 35/65 portfolios, cash equivalents (money market), a 0.02% checking account, the Bloomberg U.S. Agg and short-term corporate bonds, next to CPI inflation,
 plus a Risk & drawdowns view. One self-contained page: no server code, no outside requests.
 
 ## How it's served

@@ -5,10 +5,10 @@ SERIES = [
   ('acwi', 'MSCI ACWI', 'MSCI ACWI', 'Global stocks, U.S. and international', False),
   ('balanced', '60/40 portfolio', '60/40 portfolio', '60% S&amp;P 500 / 40% Agg, rebalanced monthly', False),
   ('conservative', '35/65 portfolio', '35/65 portfolio', '35% S&amp;P 500 / 65% Agg, rebalanced monthly', False),
-  ('cash', 'Cash Equivalents/<wbr>Money Market/<wbr>CDs', 'Cash Equivalents/<wbr>Money Market/<wbr>CDs', 'Vanguard Federal Money Market Fund (VMFXX). Featured short-term bank CDs have typically paid similar rates.', False),
+  ('cash', 'Cash Equivalents/<wbr>Money Market/<wbr>CDs', 'Cash Equivalents/<wbr>Money Market/<wbr>CDs', 'Government money market fund yields. Featured short-term bank CDs have typically paid similar rates.', False),
   ('checking', 'Checking account', 'Checking (0.02% APY)', 'Earning 0.02% APY, compounded monthly', False),
   ('agg', 'Bonds (Bloomberg U.S. Agg)', 'Bonds (Bloomberg U.S. Agg)', 'Investment-grade U.S. bonds', False),
-  ('jpst', 'Short-term bonds (JPST)', 'Short-term bonds (JPST)', 'JPMorgan Ultra-Short Income ETF', False),
+  ('jpst', 'Short-term corporate bonds', 'Short-term corporate bonds', 'Investment-grade U.S. corporate bonds maturing in 1 to 5 years', False),
   ('cpi', 'Inflation (CPI)', 'Inflation (CPI)', None, True),
 ]
 PERIODS = [
@@ -21,7 +21,7 @@ PERIODS = [
   ('1y', 'Last 12 months', 'Nov 30, 2025 to Nov 30, 2026', 'from November 2025 to November 2026', 'Nov 2025'),
 ]
 DEFAULT = '5y'
-TH = {'sp500': 'S&amp;P 500', 'nasdaq': 'Nasdaq-100', 'acwi': 'MSCI ACWI', 'balanced': '60/40', 'conservative': '35/65', 'cash': 'Cash Eq./Money Market/CDs', 'checking': 'Checking', 'agg': 'Bonds', 'jpst': 'JPST', 'cpi': 'CPI'}
+TH = {'sp500': 'S&amp;P 500', 'nasdaq': 'Nasdaq-100', 'acwi': 'MSCI ACWI', 'balanced': '60/40', 'conservative': '35/65', 'cash': 'Cash Eq./Money Market/CDs', 'checking': 'Checking', 'agg': 'Bonds', 'jpst': 'Short-term corp.', 'cpi': 'CPI'}
 
 def mark(p, draw, k, field, tag='span', cls='dash-skeleton'):
     return f'<{tag} class="{cls}" data-draw="{draw}" data-series="{k}" data-source="summary_{p}" data-field="{field}" data-where="series={k}">—</{tag}>'
@@ -37,7 +37,7 @@ def tiles(p, base):
         if k != 'cpi':
             t.append(f'        <div class="ga-tile-real">After inflation {mark(p, "realpct", k, "real_cum_pct", "b")}</div>')
             t.append(f'        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="{k}">—</span></div>')
-            n = note + '; 3-month T-bills before its May 2017 launch' if (k == 'jpst' and p in ('10y', '20y')) else note
+            n = note
             if k == 'acwi' and p == '20y': n = note + '; a blend of iShares U.S., developed and emerging-market funds before its Mar 2008 launch'
             t.append(f'        <div class="ga-tile-note">{n}</div>')
         else:
@@ -142,7 +142,7 @@ for p, title, rng, aria, base in PERIODS:
 
 tabs = '\n'.join(f'      <button type="button" class="ga-tab" data-target="p{p}" aria-pressed="{"true" if p == DEFAULT else "false"}">{ {"20y": "20 years", "10y": "10 years", "5y": "5 years", "2023": "Since 2023", "2y": "2 years", "1y": "1 year"}[p] }</button>' for p, *_ in PERIODS)
 
-NAMES = 'sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term bonds (JPST)'
+NAMES = 'sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term corp. bonds'
 OPTS = '\n'.join(f'          <option value="{k}"{" selected" if k == "sp500" else ""}>{n}</option>' for k, n in [x.split(':', 1) for x in NAMES.split('|')])
 rsections = []
 for p, title, rng, aria, base in PERIODS:
@@ -217,10 +217,10 @@ html = f'''<meta name="dash-one-writer">
       <li><b>MSCI ACWI:</b> iShares MSCI ACWI ETF (ACWI) total return at NAV, dividends reinvested, net of fund fees. The MSCI All Country World Index covers large- and mid-cap stocks in developed and emerging markets, nearly two-thirds of it U.S. (63.6% in MSCI’s August 2026 factsheet) Before the fund launched in March 2008 (20-year view only), a monthly-rebalanced blend of iShares S&amp;P 500, MSCI EAFE and MSCI Emerging Markets funds (44% / 47% / 9%) stands in, adjusted so 2007 matches MSCI’s published ACWI return of 11.66%. That blend tracked the ACWI fund within about 0.3% a month in 2008–2013.</li>
       <li><b>Checking account:</b> $100,000 left in checking earning 0.02% APY, compounded monthly, with no fees or withdrawals.</li>
       <li><b>Bonds:</b> iShares Core U.S. Aggregate Bond ETF (AGG) total return at NAV with every interest payment reinvested, which tracks the Bloomberg U.S. Aggregate Bond Index within its 0.03% fee.</li>
-      <li><b>Short-term bonds (JPST):</b> JPMorgan Ultra-Short Income ETF total return with monthly income reinvested. Monthly returns from 2021 on are published figures; 2018–2020 quarterly returns are spread evenly across each quarter’s months; 2017 and the months from July 2026 on use JPMorgan’s published NAV returns (Aug/Sep 2026 split using the ICE BofA 1–3 Year U.S. Corporate index); the newest month uses the prior month’s return until JPMorgan posts it. Before its May 2017 launch (10- and 20-year views), 3-month Treasury bills stand in, so most of the 20-year JPST line is T-bills. The series matches JPMorgan’s published 3- and 5-year NAV returns within 0.05 percentage points.</li>
+      <li><b>Short-term corporate bonds:</b> the iShares Short-Term Corporate Bond ETF (IGSB) total return at NAV, monthly income reinvested, net of its 0.04% fee. Since 2018 it has tracked the ICE BofA 1–5 Year US Corporate Index: investment-grade U.S. corporate bonds maturing in 1 to 5 years. Before that, as the iShares 1-3 Year Credit Bond ETF, it held investment-grade bonds maturing in 1 to 3 years, mostly corporate. The fund began in January 2007, so 3-month Treasury bills stand in for December 2006 and January 2007 (20-year view only).</li>
       <li><b>60/40 and 35/65 portfolios:</b> 60% or 35% IVV with the rest in AGG, rebalanced back to target at every month-end. No trading costs or taxes.</li>
-      <li><b>Cash Equivalents/Money Market/CDs:</b> the Vanguard Federal Money Market Fund (VMFXX), income reinvested. Actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches Vanguard’s published VMFXX return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to Vanguard’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
-      <li><b>CDs:</b> banks’ featured short-term CDs (often 4 to 9 months) have typically paid close to money market yields. There’s no public month-by-month history of those offers, but 6-month Treasury bills, whose yields featured CD rates have tended to follow, grew $100,000 to $139,044 over the 20 years, against $138,884 for VMFXX (FRED series TB6MS, held as a ladder of six bills). The average bank CD has paid far less: the FDIC national average for a 12-month CD was 1.81% in November 2026 (FRED NDR12MCD), so the CD rate you get depends on shopping for a featured or online rate.</li>
+      <li><b>Cash Equivalents/Money Market/CDs:</b> a large U.S. government money market fund (data from the Vanguard Federal Money Market Fund), income reinvested. Actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches the fund’s published return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to the fund’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
+      <li><b>CDs:</b> banks’ featured short-term CDs (often 4 to 9 months) have typically paid close to money market yields. There’s no public month-by-month history of those offers, but 6-month Treasury bills, whose yields featured CD rates have tended to follow, grew $100,000 to $139,044 over the 20 years, against $138,884 for the money market fund (FRED series TB6MS, held as a ladder of six bills). The average bank CD has paid far less: the FDIC national average for a 12-month CD was 1.81% in November 2026 (FRED NDR12MCD), so the CD rate you get depends on shopping for a featured or online rate.</li>
       <li><b>Inflation:</b> CPI-U, all items, U.S. city average, not seasonally adjusted (BLS series CUUR0000SA0, the index behind the BLS CPI Inflation Calculator; values checked against the BLS data API). October 2025 CPI was never published because of the federal shutdown, so that month is interpolated. Each month’s CPI comes out in the middle of the next month, so the CPI line and inflation-adjusted figures can end a month before the market values.</li>
       <li><b>Buying power:</b> month-end value × CPI(start month) ÷ CPI(that month).</li>
       <li><b>After taxes and inflation:</b> the month-end value less 20% of any gain over the starting $100,000, as if sold that month (no tax on losses, and no credit for them), then adjusted for inflation like the buying-power chart. A simplification: interest from cash, CDs and bonds is usually taxed every year as ordinary income, often above 20%, and stock dividends are taxed yearly too, so real-world results for those can be somewhat lower; retirement accounts are taxed differently.</li>

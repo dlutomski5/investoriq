@@ -594,19 +594,19 @@ dash.draw('chart', (el) => window.gaChart(el, {
   id: 'nominal',
   kind: 'growth',
   keys: ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst', 'cpi'],
-  aria: 'Line chart of the value of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (the VMFXX money market fund), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index, short-term bonds (JPST), and CPI inflation,',
+  aria: 'Line chart of the value of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (money market funds), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index, short-term corporate bonds, and CPI inflation,',
 }));
 dash.draw('realchart', (el) => window.gaChart(el, {
   id: 'real',
   kind: 'real',
   keys: ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst'],
-  aria: 'Line chart of the inflation-adjusted buying power of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (the VMFXX money market fund), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index and short-term bonds (JPST), with a break-even line at $100,000,',
+  aria: 'Line chart of the inflation-adjusted buying power of $100,000 at each month-end for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (money market funds), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index and short-term corporate bonds, with a break-even line at $100,000,',
 }));
 dash.draw('taxchart', (el) => window.gaChart(el, {
   id: 'aftertax',
   kind: 'aftertax',
   keys: ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst'],
-  aria: 'Line chart of what $100,000 would be worth after a 20% tax on gains and adjusted for inflation, if sold at each month-end, for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (the VMFXX money market fund), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index and short-term bonds (JPST), with a break-even line at $100,000,',
+  aria: 'Line chart of what $100,000 would be worth after a 20% tax on gains and adjusted for inflation, if sold at each month-end, for the S&P 500, the Nasdaq-100, the MSCI ACWI global stock index, a 60/40 portfolio, a 35/65 portfolio, cash equivalents (money market funds), a checking account at 0.02% APY, the Bloomberg U.S. Aggregate bond index and short-term corporate bonds, with a break-even line at $100,000,',
 }));
 dash.draw('taxtake', (el) => {
   const p = window.gaPeriod(el);
