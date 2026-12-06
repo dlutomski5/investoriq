@@ -93,6 +93,9 @@
   document.querySelectorAll('.ga-yearsel').forEach((sel) => {
     sel.addEventListener('change', () => { dash.draw('yearchart'); dash.draw('yeartake'); });
   });
+  document.querySelectorAll('.ga-ddsel').forEach((sel) => {
+    sel.addEventListener('change', () => dash.draw('ddlist'));
+  });
   const hash = (location.hash || '').replace('#', '');
   if (hash) openPeriod(hash, false);
 
@@ -117,8 +120,8 @@
   });
 })();
 
-['20y', '10y', '5y', '2023', '2y', '1y'].forEach((p) => {
-  const label = { '20y': 'last 20 years', '10y': 'last 10 years', '5y': 'last 5 years', '2023': 'since 2023', '2y': 'last 2 years', '1y': 'last 12 months' }[p];
+['30y', '20y', '10y', '5y', '2023', '2y', '1y'].forEach((p) => {
+  const label = { '30y': 'last 30 years', '20y': 'last 20 years', '10y': 'last 10 years', '5y': 'last 5 years', '2023': 'since 2023', '2y': 'last 2 years', '1y': 'last 12 months' }[p];
   dash.calc('summary_' + p, {
     inputs: ['growth_' + p],
     title: 'Result by asset class, ' + label,
@@ -648,8 +651,8 @@ dash.draw('taxtake', (el) => {
 });
 
 // ---------------- Risk & drawdowns ----------------
-['20y', '10y', '5y', '2023', '2y', '1y'].forEach((p) => {
-  const label = { '20y': 'last 20 years', '10y': 'last 10 years', '5y': 'last 5 years', '2023': 'since 2023', '2y': 'last 2 years', '1y': 'last 12 months' }[p];
+['30y', '20y', '10y', '5y', '2023', '2y', '1y'].forEach((p) => {
+  const label = { '30y': 'last 30 years', '20y': 'last 20 years', '10y': 'last 10 years', '5y': 'last 5 years', '2023': 'since 2023', '2y': 'last 2 years', '1y': 'last 12 months' }[p];
   dash.calc('risk_' + p, {
     inputs: ['growth_' + p],
     title: 'Worst drop and return per year, ' + label,
@@ -725,6 +728,79 @@ dash.draw('taxtake', (el) => {
       return out;
     },
   });
+  dash.calc('drops_' + p, {
+    inputs: ['growth_' + p],
+    title: 'Three biggest drops and their causes, ' + label,
+    description: 'Separate drawdown episodes from month-end values: each runs from a high to its lowest point before the value got back above that high. The three deepest of at least 1% per investment, with a short note on what was happening.',
+    fn: (growth) => {
+      const num = (v) => (v == null || v === '' ? null : +v);
+      // What was going on during each drop, matched on the month it hit bottom (month-end values).
+      // stock = stock indexes; mix = 60/40 and 35/65 (falls back to stock); bond = Agg and short-term corporate.
+      const EV = [
+        { from: '1998-07', to: '1998-10', stock: 'Russia defaulted on its debt and the giant hedge fund Long-Term Capital Management nearly collapsed, setting off a global scramble for safety. The Fed cut rates three times that fall.' },
+        { from: '1999-02', to: '2000-05', bond: 'The Fed raised rates six times between June 1999 and May 2000 to cool a booming economy, pushing bond yields up.' },
+        { from: '2000-09', to: '2003-03', stock: 'The dot-com bust: richly priced internet and tech stocks collapsed from March 2000. A recession, the 9/11 attacks and accounting scandals at Enron and WorldCom stretched the slide into late 2002.' },
+        { from: '2001-11', to: '2002-04', bond: 'Yields jumped back from their post-9/11 lows as signs of recovery led investors to expect the Fed’s rate cuts to end.' },
+        { from: '2003-07', to: '2003-09', bond: 'Yields leapt in mid-2003 as deflation fears faded and the economy picked up speed.' },
+        { from: '2004-04', to: '2004-06', bond: 'Strong job growth in spring 2004 signaled the Fed would start raising rates, which it did in June.' },
+        { from: '2008-02', to: '2009-06', stock: 'The global financial crisis: the U.S. housing bust spread through the banking system, Lehman Brothers failed in September 2008, and stocks bottomed in March 2009 in a deep recession.', bond: 'The financial crisis: investors fled to Treasuries, and corporate and mortgage bonds fell as the extra yield they paid hit record highs after Lehman Brothers failed in September 2008.' },
+        { from: '2010-05', to: '2010-08', stock: 'Europe’s debt crisis, starting in Greece, and the May 2010 “flash crash” shook confidence in the recovery.' },
+        { from: '2011-08', to: '2011-12', stock: 'Europe’s debt crisis spread to Italy and Spain, and S&P cut the U.S. government’s AAA credit rating in August 2011.' },
+        { from: '2013-05', to: '2013-12', bond: 'The “taper tantrum”: yields jumped after the Fed said it might slow its bond buying.' },
+        { from: '2015-08', to: '2016-02', stock: 'China’s slowdown and surprise currency devaluation, plus a collapse in oil prices, stoked fears of a global recession.' },
+        { from: '2016-11', to: '2017-03', bond: 'Yields jumped after the November 2016 U.S. election on expectations of faster growth, tax cuts and more government spending.' },
+        { from: '2018-02', to: '2018-03', stock: 'A sudden spike in volatility in February 2018, as fears of faster inflation and rate hikes ended a long calm stretch.' },
+        { from: '2018-10', to: '2019-01', stock: 'The Fed kept raising rates while the U.S.–China trade war escalated; stocks had their worst December since 1931.' },
+        { from: '2018-02', to: '2018-11', bond: 'The Fed raised rates four times in 2018, and the 10-year Treasury yield rose to its highest since 2011.' },
+        { from: '2020-02', to: '2020-05', stock: 'The COVID-19 pandemic: lockdowns froze the economy and U.S. stocks fell about a third in five weeks before record Fed and government support sparked a rebound.', bond: 'The March 2020 “dash for cash”: as the pandemic hit, investors sold even high-quality corporate bonds until the Fed stepped in to buy them.' },
+        { from: '2021-01', to: '2023-01', stock: 'The 2022 inflation shock: the Fed raised rates at the fastest pace in four decades and Russia invaded Ukraine. Highly valued tech stocks fell hardest.', mix: 'The 2022 inflation shock: as the Fed raised rates at the fastest pace in four decades, stocks and bonds fell together, so bonds gave little cushion.', bond: 'Inflation surged and the Fed raised rates at the fastest pace in four decades, lifting yields from record lows; 2022 was the worst year on record for U.S. investment-grade bonds.' },
+        { from: '2023-02', to: '2023-03', bond: 'Strong job and inflation reports in February 2023 raised expectations for more Fed rate hikes.' },
+        { from: '2023-08', to: '2023-11', stock: 'Long-term Treasury yields climbed to 16-year highs, the 10-year near 5%, as the Fed signaled rates would stay higher for longer and government borrowing swelled.', bond: 'Long-term Treasury yields climbed to 16-year highs, the 10-year near 5%, as the Fed signaled rates would stay higher for longer and government borrowing swelled.' },
+        { from: '2024-04', to: '2024-05', stock: 'Hotter-than-expected inflation reports pushed expected Fed rate cuts further out; yields rose and stocks dipped in April 2024.', bond: 'Hotter-than-expected inflation reports pushed expected Fed rate cuts further out, and yields rose in early 2024.' },
+        { from: '2024-12', to: '2025-01', stock: 'The Fed cut rates but signaled fewer cuts for 2025; long-term yields rose and stocks slipped in December 2024.', bond: 'The Fed cut rates but signaled fewer cuts for 2025, and long-term yields rose in December 2024.' },
+        { from: '2025-02', to: '2025-05', stock: 'Tariff shock: worries about new U.S. tariffs built in early 2025, and sweeping tariffs announced on April 2 set off a sharp global sell-off until a 90-day pause sparked a rebound.', bond: 'Tariff turmoil in April 2025 briefly sent Treasury yields sharply higher as investors sold.' },
+        { from: '2026-02', to: '2026-04', stock: 'U.S. and Israeli strikes on Iran and Iran’s retaliation sent oil prices soaring and revived inflation fears; U.S. stocks fell more than 5% in March 2026.' },
+        { from: '2026-06', to: '2026-08', stock: 'Chip stocks fell sharply in July 2026 after a record run, as investors rotated out of the biggest AI winners.' },
+        { from: '2026-03', to: '2026-10', bond: 'The oil shock from the Iran war revived inflation fears, and a global bond sell-off in September 2026 pushed the 10-year Treasury yield above 5%, its highest since 2007, as markets braced for a Fed rate hike.', mix: 'A global bond sell-off in September 2026 pushed the 10-year Treasury yield above 5%, its highest since 2007, weighing on bond-heavy portfolios.' },
+        { from: '2026-10', to: '2027-01', stock: 'AI and chip stocks sold off as investors questioned lofty valuations and the pace of AI data-center spending, while worries about a Fed rate hike added pressure.' },
+];
+      const cause = (k, trough) => {
+        const cls = k === 'agg' || k === 'jpst' ? 'bond' : k === 'balanced' || k === 'conservative' ? 'mix' : 'stock';
+        const e = EV.find((x) => trough >= x.from && trough <= x.to && (x[cls] || (cls === 'mix' && x.stock)));
+        return e ? (e[cls] || e.stock) : '';
+      };
+      const keys = ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst'];
+      const out = [];
+      keys.forEach((k) => {
+        const pts = growth.filter((r) => num(r[k]) != null).map((r) => [r.month, num(r[k])]);
+        if (!pts.length) return;
+        const eps = [];
+        let peak = pts[0][1], peakM = pts[0][0], cur = null;
+        pts.forEach(([m, v]) => {
+          if (v >= peak) {
+            if (cur) { cur.recovery = m; eps.push(cur); cur = null; }
+            peak = v; peakM = m;
+          } else {
+            const dd = v / peak - 1;
+            if (!cur) cur = { peak: peakM, trough: m, depth: dd };
+            else if (dd < cur.depth) { cur.depth = dd; cur.trough = m; }
+          }
+        });
+        if (cur) { cur.recovery = null; eps.push(cur); }
+        eps.filter((e) => e.depth <= -0.01).sort((x, y) => x.depth - y.depth).slice(0, 3).forEach((e, i) => {
+          out.push({
+            key: k + '-' + (i + 1), series: k, rank: i + 1,
+            drop_pct: Math.round(e.depth * 1000) / 10,
+            drop_usd: Math.round(e.depth * 1000) * 100,
+            trough_value_usd: 100000 + Math.round(e.depth * 1000) * 100,
+            peak_month: e.peak, trough_month: e.trough, recovery_month: e.recovery,
+            cause: cause(k, e.trough),
+          });
+        });
+      });
+      return out;
+    },
+  });
   dash.calc('yearstats_' + p, {
     inputs: ['years_' + p],
     title: 'Year-by-year summary, ' + label,
@@ -777,6 +853,75 @@ dash.draw('taxtake', (el) => {
   const fmtLoss = (v) => (v == null ? '—' : (v < 0 ? '−' : '') + window.gaFmtUsd(Math.abs(v)));
   const fmtK = (v) => (v < 0 ? '−' : '') + '$' + (Math.abs(v) / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
   const fmtM = (m) => (m ? window.gaFmtMonth(m) : '');
+
+  dash.draw('ddlist', (el) => {
+    const p = window.gaPeriod(el);
+    const sec = window.gaSection(el);
+    const sel = sec ? sec.querySelector('.ga-ddsel') : null;
+    const k = sel && sel.value ? sel.value : 'sp500';
+    const d = dash.data('drops_' + p);
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !Array.isArray(d.data)) {
+      const m = document.createElement('p');
+      m.className = 'ga-msg';
+      m.textContent = d.status === 'error' ? 'This list couldn’t load its data.' : '—';
+      el.replaceChildren(m);
+      return;
+    }
+    const nm = names(el);
+    const rows = d.data.filter((r) => r.series === k);
+    const src = 'drops_' + p;
+    const nodes = [];
+    if (rows.length) {
+      const deepest = Math.max(...rows.map((r) => -r.drop_pct));
+      const ol = document.createElement('ol');
+      ol.className = 'dd-ol';
+      rows.forEach((r) => {
+        const li = document.createElement('li');
+        li.className = 'dd-item';
+        const head = document.createElement('div');
+        head.className = 'dd-head';
+        const rank = document.createElement('span');
+        rank.className = 'dd-rank';
+        rank.textContent = r.rank;
+        const pct = mark(src, 'drop_pct', 'key=' + r.key, fmtPct(r.drop_pct));
+        pct.className = 'dd-pct';
+        const path = document.createElement('span');
+        path.className = 'dd-path';
+        path.append('$100,000 → ', mark(src, 'trough_value_usd', 'key=' + r.key, window.gaFmtUsd(r.trough_value_usd)));
+        head.append(rank, pct, path);
+        const bar = document.createElement('div');
+        bar.className = 'dd-bar';
+        const fill = document.createElement('span');
+        fill.className = 'dd-fill';
+        fill.style.width = (Math.abs(r.drop_pct) / deepest * 100).toFixed(1) + '%';
+        bar.appendChild(fill);
+        const when = document.createElement('div');
+        when.className = 'dd-when';
+        when.textContent = fmtM(r.peak_month) + ' high → ' + fmtM(r.trough_month) + ' low · ' + (r.recovery_month ? 'back above the high by ' + fmtM(r.recovery_month) : 'not yet back to the high');
+        li.append(head, bar, when);
+        if (r.cause) {
+          const c = document.createElement('p');
+          c.className = 'dd-cause';
+          c.textContent = r.cause;
+          li.appendChild(c);
+        }
+        ol.appendChild(li);
+      });
+      nodes.push(ol);
+    }
+    if (rows.length < 3) {
+      const m = document.createElement('p');
+      m.className = 'ga-note dd-none';
+      m.textContent = rows.length
+        ? 'No other drop of 1% or more in this period.'
+        : (k === 'cash' || k === 'checking'
+          ? (nm[k] || k) + ' never fell at a month-end in this period: it only earned interest.'
+          : (nm[k] || k) + ' never fell 1% or more at a month-end in this period.');
+      nodes.push(m);
+    }
+    el.replaceChildren(...nodes);
+  });
 
   dash.draw('riskchart', (el) => {
     const p = window.gaPeriod(el);

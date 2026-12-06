@@ -12,6 +12,7 @@ SERIES = [
   ('cpi', 'Inflation (CPI)', 'Inflation (CPI)', None, True),
 ]
 PERIODS = [
+  ('30y', 'Last 30 years', 'Nov 30, 1996 to Nov 30, 2026', 'from November 1996 to November 2026', 'Nov 1996'),
   ('20y', 'Last 20 years', 'Nov 30, 2006 to Nov 30, 2026', 'from November 2006 to November 2026', 'Nov 2006'),
   # id, title, sub range, aria label, base month
   ('10y', 'Last 10 years', 'Nov 30, 2016 to Nov 30, 2026', 'from November 2016 to November 2026', 'Nov 2016'),
@@ -39,12 +40,23 @@ def tiles(p, base):
             t.append(f'        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="{k}">—</span></div>')
             n = note
             if k == 'acwi' and p == '20y': n = note + '; a blend of iShares U.S., developed and emerging-market funds before its Mar 2008 launch'
+            if p == '30y' and k in EST30: n = note + '; ' + EST30[k]
             t.append(f'        <div class="ga-tile-note">{n}</div>')
         else:
             t.append(f'        <div class="ga-tile-note">What <span class="dash-skeleton" data-draw="pbase" data-source="growth_{p}" data-field="month" data-row="0">—</span>’s $100K of goods cost by <span class="dash-skeleton" data-draw="cpimonth" data-source="summary_{p}" data-field="end_month" data-where="series=cpi">—</span></div>')
         t.append('      </div>')
         out += t
     return '\n'.join(out)
+
+EST30 = {   # 30-year view: what stands in before each fund's first full month
+  'sp500': 'S&amp;P index data before its fund launched in May 2000',
+  'nasdaq': 'price index (dividends left out) before Mar 1999',
+  'acwi': 'estimated from global index data before its fund launched in Mar 2008',
+  'balanced': 'index stand-ins before 2003',
+  'conservative': 'index stand-ins before 2003',
+  'agg': 'estimated from Treasury yields and the index’s yearly returns before Oct 2003',
+  'jpst': 'estimated from Treasury yields and a short-term bond fund’s yearly returns before Feb 2007',
+}
 
 DEFAULT_ON = {'sp500', 'cash', 'checking', 'cpi'}   # lines shown before the reader adds others
 
@@ -140,7 +152,7 @@ for p, title, rng, aria, base in PERIODS:
     </details>
   </section>''')
 
-tabs = '\n'.join(f'      <button type="button" class="ga-tab" data-target="p{p}" aria-pressed="{"true" if p == DEFAULT else "false"}">{ {"20y": "20 years", "10y": "10 years", "5y": "5 years", "2023": "Since 2023", "2y": "2 years", "1y": "1 year"}[p] }</button>' for p, *_ in PERIODS)
+tabs = '\n'.join(f'      <button type="button" class="ga-tab" data-target="p{p}" aria-pressed="{"true" if p == DEFAULT else "false"}">{ {"30y": "30 years", "20y": "20 years", "10y": "10 years", "5y": "5 years", "2023": "Since 2023", "2y": "2 years", "1y": "1 year"}[p] }</button>' for p, *_ in PERIODS)
 
 NAMES = 'sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term corp. bonds'
 OPTS = '\n'.join(f'          <option value="{k}"{" selected" if k == "sp500" else ""}>{n}</option>' for k, n in [x.split(':', 1) for x in NAMES.split('|')])
@@ -174,9 +186,20 @@ for p, title, rng, aria, base in PERIODS:
       <p class="ga-note" data-draw="ytdnote" data-source="years_{p}" data-field="end_month"></p>
     </div>
 
+    <div class="ga-card" id="drops-card-{p}">
+      <h3 class="ga-h2">Three biggest drops and what caused them</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="ddsel-{p}">Investment</label>
+        <select class="dash-select ga-ddsel" id="ddsel-{p}">
+{OPTS}
+        </select>
+      </div>
+      <p class="ga-note">Each drop runs from a high to its lowest month-end before the investment got back above that high. Dollar figures apply the drop to $100,000 at the high.</p>
+      <div class="dd-list dash-skeleton" id="drops-{p}" data-draw="ddlist" data-source="drops_{p}"></div>
+    </div>
+
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>''')
-rtabs = '\n'.join(f'      <button type="button" class="ga-tab" data-target="r{p}" aria-pressed="{"true" if p == DEFAULT else "false"}">{ {"20y": "20 years", "10y": "10 years", "5y": "5 years", "2023": "Since 2023", "2y": "2 years", "1y": "1 year"}[p] }</button>' for p, *_ in PERIODS)
+rtabs = '\n'.join(f'      <button type="button" class="ga-tab" data-target="r{p}" aria-pressed="{"true" if p == DEFAULT else "false"}">{ {"30y": "30 years", "20y": "20 years", "10y": "10 years", "5y": "5 years", "2023": "Since 2023", "2y": "2 years", "1y": "1 year"}[p] }</button>' for p, *_ in PERIODS)
 
 html = f'''<meta name="dash-one-writer">
 <meta name="dash-form" content="dashboard">
@@ -212,19 +235,19 @@ html = f'''<meta name="dash-one-writer">
   <details class="ga-card ga-details ga-about" id="about-data">
     <summary>How these numbers were built</summary>
     <ul>
-      <li><b>S&amp;P 500:</b> iShares Core S&amp;P 500 ETF (IVV) total return at NAV, dividends reinvested. Tracks the index within its 0.03% fee.</li>
-      <li><b>Nasdaq-100:</b> Nasdaq-100 Total Return Index (XNDX), dividends reinvested, month-end values from FRED (series NASDAQXNDX). This is the index itself with no fund fee, so a fund such as QQQ would trail it slightly.</li>
-      <li><b>MSCI ACWI:</b> iShares MSCI ACWI ETF (ACWI) total return at NAV, dividends reinvested, net of fund fees. The MSCI All Country World Index covers large- and mid-cap stocks in developed and emerging markets, nearly two-thirds of it U.S. (63.6% in MSCI’s August 2026 factsheet) Before the fund launched in March 2008 (20-year view only), a monthly-rebalanced blend of iShares S&amp;P 500, MSCI EAFE and MSCI Emerging Markets funds (44% / 47% / 9%) stands in, adjusted so 2007 matches MSCI’s published ACWI return of 11.66%. That blend tracked the ACWI fund within about 0.3% a month in 2008–2013.</li>
+      <li><b>S&amp;P 500:</b> iShares Core S&amp;P 500 ETF (IVV) total return at NAV, dividends reinvested. Tracks the index within its 0.03% fee. Before the fund launched in May 2000 (30-year view only), month-end S&amp;P 500 index changes plus dividends stand in, with dividends set so each calendar year matches S&amp;P’s published total return (1997: 33.36%, 1998: 28.58%, 1999: 21.04%).</li>
+      <li><b>Nasdaq-100:</b> Nasdaq-100 Total Return Index (XNDX), dividends reinvested, month-end values from FRED (series NASDAQXNDX). This is the index itself with no fund fee, so a fund such as QQQ would trail it slightly. The total-return index starts in March 1999, so the 30-year view uses the Nasdaq-100 price index (FRED series NASDAQ100) before then, leaving out dividends that were well under 1% a year.</li>
+      <li><b>MSCI ACWI:</b> iShares MSCI ACWI ETF (ACWI) total return at NAV, dividends reinvested, net of fund fees. The MSCI All Country World Index covers large- and mid-cap stocks in developed and emerging markets, nearly two-thirds of it U.S. (63.6% in MSCI’s August 2026 factsheet) Before the fund launched in March 2008 (20-year view only), a monthly-rebalanced blend of iShares S&amp;P 500, MSCI EAFE and MSCI Emerging Markets funds (44% / 47% / 9%) stands in, adjusted so 2007 matches MSCI’s published ACWI return of 11.66%. That blend tracked the ACWI fund within about 0.3% a month in 2008–2013. For December 1996 to November 2006 (30-year view only), monthly returns come from Fama/French developed- and emerging-market stock returns (Kenneth French Data Library), weighted 94% / 6%, adjusted so each year matches MSCI World’s published return for 1997–2000 and MSCI ACWI’s for 2001–2006. Checked against 2001–2005, the method landed within 0.5 percentage points of ACWI’s published yearly returns.</li>
       <li><b>Checking account:</b> $100,000 left in checking earning 0.02% APY, compounded monthly, with no fees or withdrawals.</li>
-      <li><b>Bonds:</b> iShares Core U.S. Aggregate Bond ETF (AGG) total return at NAV with every interest payment reinvested, which tracks the Bloomberg U.S. Aggregate Bond Index within its 0.03% fee.</li>
-      <li><b>Short-term corporate bonds:</b> the iShares Short-Term Corporate Bond ETF (IGSB) total return at NAV, monthly income reinvested, net of its 0.04% fee. Since 2018 it has tracked the ICE BofA 1–5 Year US Corporate Index: investment-grade U.S. corporate bonds maturing in 1 to 5 years. Before that, as the iShares 1-3 Year Credit Bond ETF, it held investment-grade bonds maturing in 1 to 3 years, mostly corporate. The fund began in January 2007, so 3-month Treasury bills stand in for December 2006 and January 2007 (20-year view only).</li>
-      <li><b>60/40 and 35/65 portfolios:</b> 60% or 35% IVV with the rest in AGG, rebalanced back to target at every month-end. No trading costs or taxes.</li>
-      <li><b>Cash Equivalents/Money Market/CDs:</b> a large U.S. government money market fund, income reinvested. Actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches the fund’s published return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to the fund’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
+      <li><b>Bonds:</b> iShares Core U.S. Aggregate Bond ETF (AGG) total return at NAV with every interest payment reinvested, which tracks the Bloomberg U.S. Aggregate Bond Index within its 0.03% fee. Before the fund’s first full month (October 2003; 30-year view only), monthly returns are estimated from month-end 5-year Treasury yields (FRED series DGS5), adjusted so each quarter matches a large total bond market index fund’s published quarterly return and each calendar year matches the index’s published return (1997: 9.65%, 1998: 8.69%, 1999: −0.82%, 2000: 11.63%, 2001: 8.44%, 2002: 10.26%, 2003: 4.10%). The month-to-month path of those years is an estimate.</li>
+      <li><b>Short-term corporate bonds:</b> the iShares Short-Term Corporate Bond ETF (IGSB) total return at NAV, monthly income reinvested, net of its 0.04% fee. Since 2018 it has tracked the ICE BofA 1–5 Year US Corporate Index: investment-grade U.S. corporate bonds maturing in 1 to 5 years. Before that, as the iShares 1-3 Year Credit Bond ETF, it held investment-grade bonds maturing in 1 to 3 years, mostly corporate. The fund began in January 2007. Before its first full month (February 2007), monthly returns are estimated from month-end 3-year Treasury yields (FRED series DGS3), adjusted so each quarter and calendar year matches a large short-term investment-grade bond fund’s published returns (for example 1998: 6.63%, 2002: 5.12%, 2006: 5.02%).</li>
+      <li><b>60/40 and 35/65 portfolios:</b> 60% or 35% in the S&amp;P 500 line with the rest in the bond (Agg) line, rebalanced back to target at every month-end. No trading costs or taxes.</li>
+      <li><b>Cash Equivalents/Money Market/CDs:</b> a large U.S. government money market fund, income reinvested. Actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches the fund’s published return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to the fund’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). For the 30-year view, Dec 1996 – Nov 2006 are estimated from the federal funds rate less the fund’s 0.29% expense ratio at the time, scaled to its published calendar-year returns (1996: 5.24%, 1997: 5.38%, 1998: 5.31%, 1999: 4.94%, 2000: 6.19%, 2001: 4.22%, 2002: 1.64%, 2003: 0.89%, 2004: 1.08%, 2005: 2.96%; 2006’s 4.84% is worked out from its published 5- and 10-year averages). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
       <li><b>CDs:</b> banks’ featured short-term CDs (often 4 to 9 months) have typically paid close to money market yields. There’s no public month-by-month history of those offers, but 6-month Treasury bills, whose yields featured CD rates have tended to follow, grew $100,000 to $139,044 over the 20 years, against $138,884 for the money market fund (FRED series TB6MS, held as a ladder of six bills). The average bank CD has paid far less: the FDIC national average for a 12-month CD was 1.81% in November 2026 (FRED NDR12MCD), so the CD rate you get depends on shopping for a featured or online rate.</li>
       <li><b>Inflation:</b> CPI-U, all items, U.S. city average, not seasonally adjusted (BLS series CUUR0000SA0, the index behind the BLS CPI Inflation Calculator; values checked against the BLS data API). October 2025 CPI was never published because of the federal shutdown, so that month is interpolated. Each month’s CPI comes out in the middle of the next month, so the CPI line and inflation-adjusted figures can end a month before the market values.</li>
       <li><b>Buying power:</b> month-end value × CPI(start month) ÷ CPI(that month).</li>
       <li><b>After taxes and inflation:</b> the month-end value less 20% of any gain over the starting $100,000, as if sold that month (no tax on losses, and no credit for them), then adjusted for inflation like the buying-power chart. A simplification: interest from cash, CDs and bonds is usually taxed every year as ordinary income, often above 20%, and stock dividends are taxed yearly too, so real-world results for those can be somewhat lower; retirement accounts are taxed differently.</li>
-      <li><b>Risk &amp; drawdowns:</b> a drop is the fall from the highest earlier month-end value. “Worst drop” covers the whole period; “biggest drop within the year” runs from the prior December’s value through that year. Dollar drops apply the percentage to $100,000 at the high. Return per year is the compound annual growth rate. All from month-end values, so drops that reversed within a month look smaller than they were.</li>
+      <li><b>Risk &amp; drawdowns:</b> a drop is the fall from the highest earlier month-end value. “Worst drop” covers the whole period; “biggest drop within the year” runs from the prior December’s value through that year. “Three biggest drops” splits the period into separate episodes, each lasting until the value got back above its earlier high, and lists the three deepest of at least 1%; the notes on causes summarize news coverage from the time. Dollar drops apply the percentage to $100,000 at the high. Return per year is the compound annual growth rate. All from month-end values, so drops that reversed within a month look smaller than they were.</li>
       <li><b>Updates:</b> refreshed automatically around the 16th of each month, after the prior month’s CPI is released.</li>
       <li>Past performance does not predict future returns.</li>
     </ul>

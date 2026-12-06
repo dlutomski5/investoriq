@@ -14,6 +14,7 @@
 
   <div class="ga-view" id="view-returns" data-view="returns">
     <div class="ga-tabs" id="period-tabs" role="group" aria-label="Time period">
+      <button type="button" class="ga-tab" data-target="p30y" aria-pressed="false">30 years</button>
       <button type="button" class="ga-tab" data-target="p20y" aria-pressed="false">20 years</button>
       <button type="button" class="ga-tab" data-target="p10y" aria-pressed="false">10 years</button>
       <button type="button" class="ga-tab" data-target="p5y" aria-pressed="true">5 years</button>
@@ -22,6 +23,184 @@
       <button type="button" class="ga-tab" data-target="p1y" aria-pressed="false">1 year</button>
     </div>
 
+  <section class="ga-period" id="p30y" data-period="30y" aria-label="Last 30 years" hidden>
+    <header id="head-30y">
+      <h2 class="ga-ptitle">Last 30 years</h2>
+      <p class="ga-sub">Month-end values from <span class="dash-skeleton" data-draw="pstart" data-source="growth_30y" data-field="month" data-row="0">—</span> to <span class="dash-skeleton" data-draw="pend" data-source="growth_30y" data-field="month">—</span> · total returns with income reinvested, before taxes</p>
+      <p class="ga-take dash-skeleton" id="takeaway-30y" data-draw="takeaway">—</p>
+    </header>
+
+    <div class="ga-tiles-wrap" id="tiles-30y">
+      <p class="ga-tiles-cap">Value at <span class="dash-skeleton" data-draw="pend" data-source="growth_30y" data-field="month">—</span>. “After inflation” runs through <span class="dash-skeleton" data-draw="cpimonth" data-source="summary_30y" data-field="end_month" data-where="series=cpi">—</span>, the latest CPI month. “Worst drop” is the biggest fall from a high between month-ends; the dollar figure is that fall on $100,000 at the high.</p>
+      <div class="ga-tiles">
+      <div class="ga-card ga-tile" id="tile-sp500-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="sp500"></span>S&amp;P 500</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="sp500" data-source="summary_30y" data-field="end_value" data-where="series=sp500">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="sp500" data-source="summary_30y" data-field="cum_pct" data-where="series=sp500">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="sp500" data-source="summary_30y" data-field="cagr_pct" data-where="series=sp500">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="sp500" data-source="summary_30y" data-field="real_cum_pct" data-where="series=sp500">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="sp500">—</span></div>
+        <div class="ga-tile-note">Large-cap U.S. stocks; S&amp;P index data before its fund launched in May 2000</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-nasdaq-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="nasdaq"></span>Nasdaq-100</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="nasdaq" data-source="summary_30y" data-field="end_value" data-where="series=nasdaq">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="nasdaq" data-source="summary_30y" data-field="cum_pct" data-where="series=nasdaq">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="nasdaq" data-source="summary_30y" data-field="cagr_pct" data-where="series=nasdaq">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="nasdaq" data-source="summary_30y" data-field="real_cum_pct" data-where="series=nasdaq">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="nasdaq">—</span></div>
+        <div class="ga-tile-note">100 largest non-financial Nasdaq stocks, tech-heavy; price index (dividends left out) before Mar 1999</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-acwi-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="acwi"></span>MSCI ACWI</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="acwi" data-source="summary_30y" data-field="end_value" data-where="series=acwi">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="acwi" data-source="summary_30y" data-field="cum_pct" data-where="series=acwi">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="acwi" data-source="summary_30y" data-field="cagr_pct" data-where="series=acwi">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="acwi" data-source="summary_30y" data-field="real_cum_pct" data-where="series=acwi">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="acwi">—</span></div>
+        <div class="ga-tile-note">Global stocks, U.S. and international; estimated from global index data before its fund launched in Mar 2008</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-balanced-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="balanced"></span>60/40 portfolio</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="balanced" data-source="summary_30y" data-field="end_value" data-where="series=balanced">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="balanced" data-source="summary_30y" data-field="cum_pct" data-where="series=balanced">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="balanced" data-source="summary_30y" data-field="cagr_pct" data-where="series=balanced">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="balanced" data-source="summary_30y" data-field="real_cum_pct" data-where="series=balanced">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="balanced">—</span></div>
+        <div class="ga-tile-note">60% S&amp;P 500 / 40% Agg, rebalanced monthly; index stand-ins before 2003</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-conservative-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="conservative"></span>35/65 portfolio</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="conservative" data-source="summary_30y" data-field="end_value" data-where="series=conservative">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="conservative" data-source="summary_30y" data-field="cum_pct" data-where="series=conservative">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="conservative" data-source="summary_30y" data-field="cagr_pct" data-where="series=conservative">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="conservative" data-source="summary_30y" data-field="real_cum_pct" data-where="series=conservative">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="conservative">—</span></div>
+        <div class="ga-tile-note">35% S&amp;P 500 / 65% Agg, rebalanced monthly; index stand-ins before 2003</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-cash-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="cash"></span>Cash Equivalents/<wbr>Money Market/<wbr>CDs</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="cash" data-source="summary_30y" data-field="end_value" data-where="series=cash">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="cash" data-source="summary_30y" data-field="cum_pct" data-where="series=cash">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="cash" data-source="summary_30y" data-field="cagr_pct" data-where="series=cash">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="cash" data-source="summary_30y" data-field="real_cum_pct" data-where="series=cash">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="cash">—</span></div>
+        <div class="ga-tile-note">Government money market fund yields. Featured short-term bank CDs have typically paid similar rates.</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-checking-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="checking"></span>Checking account</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="checking" data-source="summary_30y" data-field="end_value" data-where="series=checking">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="checking" data-source="summary_30y" data-field="cum_pct" data-where="series=checking">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="checking" data-source="summary_30y" data-field="cagr_pct" data-where="series=checking">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="checking" data-source="summary_30y" data-field="real_cum_pct" data-where="series=checking">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="checking">—</span></div>
+        <div class="ga-tile-note">Earning 0.02% APY, compounded monthly</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-agg-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="agg"></span>Bonds (Bloomberg U.S. Agg)</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="agg" data-source="summary_30y" data-field="end_value" data-where="series=agg">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="agg" data-source="summary_30y" data-field="cum_pct" data-where="series=agg">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="agg" data-source="summary_30y" data-field="cagr_pct" data-where="series=agg">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="agg" data-source="summary_30y" data-field="real_cum_pct" data-where="series=agg">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="agg">—</span></div>
+        <div class="ga-tile-note">Investment-grade U.S. bonds; estimated from Treasury yields and the index’s yearly returns before Oct 2003</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-jpst-30y">
+        <div class="ga-tile-label"><span class="ga-sw" data-series="jpst"></span>Short-term corporate bonds</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="jpst" data-source="summary_30y" data-field="end_value" data-where="series=jpst">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="jpst" data-source="summary_30y" data-field="cum_pct" data-where="series=jpst">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="jpst" data-source="summary_30y" data-field="cagr_pct" data-where="series=jpst">—</span> a year</div>
+        <div class="ga-tile-real">After inflation <b class="dash-skeleton" data-draw="realpct" data-series="jpst" data-source="summary_30y" data-field="real_cum_pct" data-where="series=jpst">—</b></div>
+        <div class="ga-tile-dd">Worst drop <span class="dash-skeleton" data-draw="tiledd" data-series="jpst">—</span></div>
+        <div class="ga-tile-note">Investment-grade U.S. corporate bonds maturing in 1 to 5 years; estimated from Treasury yields and a short-term bond fund’s yearly returns before Feb 2007</div>
+      </div>
+      <div class="ga-card ga-tile" id="tile-cpi-30y">
+        <div class="ga-tile-label"><span class="ga-sw ga-dashed" data-series="cpi"></span>Inflation (CPI)</div>
+        <div class="ga-tile-val dash-skeleton" data-draw="endval" data-series="cpi" data-source="summary_30y" data-field="end_value" data-where="series=cpi">—</div>
+        <div class="ga-tile-chg"><b class="dash-skeleton" data-draw="cumpct" data-series="cpi" data-source="summary_30y" data-field="cum_pct" data-where="series=cpi">—</b> total · <span class="dash-skeleton" data-draw="cagr" data-series="cpi" data-source="summary_30y" data-field="cagr_pct" data-where="series=cpi">—</span> a year</div>
+        <div class="ga-tile-note">What <span class="dash-skeleton" data-draw="pbase" data-source="growth_30y" data-field="month" data-row="0">—</span>’s $100K of goods cost by <span class="dash-skeleton" data-draw="cpimonth" data-source="summary_30y" data-field="end_month" data-where="series=cpi">—</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="ga-card" id="growth-chart-card-30y">
+      <h3 class="ga-h2">Value of $100,000, month by month</h3>
+      <p class="ga-note">Showing the S&amp;P 500, cash, checking and inflation. Tap any other name to add its line, and tap again to remove it. Hover or tap the chart for any month.</p>
+      <div class="ga-legend" id="legend-nominal-30y" role="group" aria-label="Show or hide lines">
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term corporate bonds</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="cpi" aria-pressed="true"><span class="ga-sw ga-dashed" data-series="cpi"></span><span class="ga-leg-name">Inflation (CPI)</span></button>
+      </div>
+      <div class="ga-axcap"><span>Value (USD)</span><span>Cumulative gain / loss</span></div>
+      <div class="ga-chart dash-skeleton" id="growth-chart-30y" data-draw="chart" data-source="growth_30y"></div>
+    </div>
+
+    <div class="ga-card" id="real-chart-card-30y">
+      <h3 class="ga-h2">Buying power of $100,000, adjusted for inflation</h3>
+      <p class="ga-sectake dash-skeleton" id="real-takeaway-30y" data-draw="realtake">—</p>
+      <p class="ga-note">Each value is divided by the rise in CPI since <span class="dash-skeleton" data-draw="pbase" data-source="growth_30y" data-field="month" data-row="0">—</span>, so it reads in <span class="dash-skeleton" data-draw="pbase" data-source="growth_30y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment grew faster than prices; below it, it lost buying power.</p>
+      <div class="ga-legend" id="legend-real-30y" role="group" aria-label="Show or hide lines">
+      <button type="button" class="ga-leg" data-chart="real" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term corporate bonds</span></button>
+      <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
+      </div>
+      <div class="ga-axcap"><span>USD buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_30y" data-field="month" data-row="0">—</span> dollars)</span><span>Real gain / loss</span></div>
+      <div class="ga-chart dash-skeleton" id="real-chart-30y" data-draw="realchart" data-source="real_30y"></div>
+    </div>
+
+    <div class="ga-card" id="tax-chart-card-30y">
+      <h3 class="ga-h2">After taxes and inflation</h3>
+      <p class="ga-sectake dash-skeleton" id="tax-takeaway-30y" data-draw="taxtake">—</p>
+      <p class="ga-note">What $100,000 would be worth if sold at each month-end, after paying a 20% effective tax rate on any gain (losses aren’t taxed), in <span class="dash-skeleton" data-draw="pbase" data-source="growth_30y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment beat both taxes and inflation.</p>
+      <div class="ga-legend" id="legend-aftertax-30y" role="group" aria-label="Show or hide lines">
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term corporate bonds</span></button>
+      <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
+      </div>
+      <div class="ga-axcap"><span>After-tax buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_30y" data-field="month" data-row="0">—</span> dollars)</span><span>After-tax real gain / loss</span></div>
+      <div class="ga-chart dash-skeleton" id="tax-chart-30y" data-draw="taxchart" data-source="aftertax_30y"></div>
+    </div>
+
+    <details class="ga-card ga-details" id="monthly-values-30y">
+      <summary>Monthly values for every month-end</summary>
+      <div class="ga-seg" role="group" aria-label="Table units">
+        <button type="button" class="ga-segbtn" data-unit="usd" aria-pressed="true">Dollar value</button>
+        <button type="button" class="ga-segbtn" data-unit="pct" aria-pressed="false">Cumulative %</button>
+        <button type="button" class="ga-segbtn" data-unit="real" aria-pressed="false">Buying power</button>
+      </div>
+      <div class="ga-tablewrap" data-unit-panel="usd">
+        <table class="ga-table" id="table-usd-30y" data-source="growth_30y" data-row-key="month">
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">Short-term corp.</th><th data-field="cpi">CPI</th></tr></thead>
+          <tbody data-draw="rowsusd"></tbody>
+        </table>
+      </div>
+      <div class="ga-tablewrap" data-unit-panel="pct" hidden>
+        <table class="ga-table" id="table-pct-30y" data-source="cumulative_30y" data-row-key="month">
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">Short-term corp.</th><th data-field="cpi">CPI</th></tr></thead>
+          <tbody data-draw="rowspct"></tbody>
+        </table>
+      </div>
+      <div class="ga-tablewrap" data-unit-panel="real" hidden>
+        <p class="ga-tablecap">In <span class="dash-skeleton" data-draw="pbase" data-source="growth_30y" data-field="month" data-row="0">—</span> dollars. Ends at the latest CPI month.</p>
+        <table class="ga-table" id="table-real-30y" data-source="real_30y" data-row-key="month">
+          <thead><tr><th data-field="month">Month-end</th><th data-field="sp500">S&amp;P 500</th><th data-field="nasdaq">Nasdaq-100</th><th data-field="acwi">MSCI ACWI</th><th data-field="balanced">60/40</th><th data-field="conservative">35/65</th><th data-field="cash">Cash Eq./Money Market/CDs</th><th data-field="checking">Checking</th><th data-field="agg">Bonds</th><th data-field="jpst">Short-term corp.</th></tr></thead>
+          <tbody data-draw="rowsreal"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
   <section class="ga-period" id="p20y" data-period="20y" aria-label="Last 20 years" hidden>
     <header id="head-20y">
       <h2 class="ga-ptitle">Last 20 years</h2>
@@ -1095,6 +1274,7 @@
   <div class="ga-view" id="view-risk" data-view="risk" hidden>
     <p class="ga-sub">How far each investment fell from a previous high along the way, next to what it earned. Pick a period.</p>
     <div class="ga-tabs" id="risk-period-tabs" role="group" aria-label="Time period">
+      <button type="button" class="ga-tab" data-target="r30y" aria-pressed="false">30 years</button>
       <button type="button" class="ga-tab" data-target="r20y" aria-pressed="false">20 years</button>
       <button type="button" class="ga-tab" data-target="r10y" aria-pressed="false">10 years</button>
       <button type="button" class="ga-tab" data-target="r5y" aria-pressed="true">5 years</button>
@@ -1103,6 +1283,62 @@
       <button type="button" class="ga-tab" data-target="r1y" aria-pressed="false">1 year</button>
     </div>
 
+  <section class="ga-period ga-rperiod" id="r30y" data-period="30y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term corp. bonds" aria-label="Risk, Last 30 years" hidden>
+    <header id="rhead-30y">
+      <h2 class="ga-ptitle">Last 30 years: risk and drawdowns</h2>
+      <p class="ga-sub">Month-end values from <span class="dash-skeleton" data-draw="pstart" data-source="growth_30y" data-field="month" data-row="0">—</span> to <span class="dash-skeleton" data-draw="pend" data-source="growth_30y" data-field="month">—</span> · total returns with income reinvested</p>
+    </header>
+
+    <div class="ga-card gr-card" id="risk-reward-card-30y">
+      <h3 class="ga-h2">Worst drop vs. return per year</h3>
+      <p class="ga-sectake dash-skeleton" id="risk-takeaway-30y" data-draw="risktake">—</p>
+      <p class="ga-note">Left: the biggest fall from a previous high at any point in the period, with when it happened and when it got back. Right: the average return per year over the whole period. The dashed line is inflation. Dollar figures show what each drop means for a $100,000 portfolio at its high.</p>
+      <div class="gr-grid gr-headrow" aria-hidden="true"><span></span><span class="gr-hl">Worst drop</span><span class="gr-hr">Return per year</span></div>
+      <div class="gr-chart dash-skeleton" id="risk-chart-30y" data-draw="riskchart" data-source="risk_30y"></div>
+    </div>
+
+    <div class="ga-card" id="year-card-30y">
+      <h3 class="ga-h2">Each year: return vs. biggest drop within the year</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="yearsel-30y">Investment</label>
+        <select class="dash-select ga-yearsel" id="yearsel-30y">
+          <option value="sp500" selected>S&amp;P 500</option>
+          <option value="nasdaq">Nasdaq-100</option>
+          <option value="acwi">MSCI ACWI</option>
+          <option value="balanced">60/40 portfolio</option>
+          <option value="conservative">35/65 portfolio</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
+          <option value="checking">Checking (0.02%)</option>
+          <option value="agg">Bonds (Agg)</option>
+          <option value="jpst">Short-term corp. bonds</option>
+        </select>
+      </div>
+      <p class="ga-sectake dash-skeleton" id="year-takeaway-30y" data-draw="yeartake">—</p>
+      <div class="ga-legend gr-legend"><span class="ga-leg-static gr-key"><span class="gr-key-bar"></span>Calendar-year return</span><span class="ga-leg-static gr-key"><span class="gr-key-dot"></span>Biggest drop within the year</span></div>
+      <div class="ga-chart dash-skeleton" id="year-chart-30y" data-draw="yearchart" data-source="years_30y"></div>
+      <p class="ga-note" data-draw="ytdnote" data-source="years_30y" data-field="end_month"></p>
+    </div>
+
+    <div class="ga-card" id="drops-card-30y">
+      <h3 class="ga-h2">Three biggest drops and what caused them</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="ddsel-30y">Investment</label>
+        <select class="dash-select ga-ddsel" id="ddsel-30y">
+          <option value="sp500" selected>S&amp;P 500</option>
+          <option value="nasdaq">Nasdaq-100</option>
+          <option value="acwi">MSCI ACWI</option>
+          <option value="balanced">60/40 portfolio</option>
+          <option value="conservative">35/65 portfolio</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
+          <option value="checking">Checking (0.02%)</option>
+          <option value="agg">Bonds (Agg)</option>
+          <option value="jpst">Short-term corp. bonds</option>
+        </select>
+      </div>
+      <p class="ga-note">Each drop runs from a high to its lowest month-end before the investment got back above that high. Dollar figures apply the drop to $100,000 at the high.</p>
+      <div class="dd-list dash-skeleton" id="drops-30y" data-draw="ddlist" data-source="drops_30y"></div>
+    </div>
+
+    <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
+  </section>
   <section class="ga-period ga-rperiod" id="r20y" data-period="20y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term corp. bonds" aria-label="Risk, Last 20 years" hidden>
     <header id="rhead-20y">
       <h2 class="ga-ptitle">Last 20 years: risk and drawdowns</h2>
@@ -1136,6 +1372,25 @@
       <div class="ga-legend gr-legend"><span class="ga-leg-static gr-key"><span class="gr-key-bar"></span>Calendar-year return</span><span class="ga-leg-static gr-key"><span class="gr-key-dot"></span>Biggest drop within the year</span></div>
       <div class="ga-chart dash-skeleton" id="year-chart-20y" data-draw="yearchart" data-source="years_20y"></div>
       <p class="ga-note" data-draw="ytdnote" data-source="years_20y" data-field="end_month"></p>
+    </div>
+
+    <div class="ga-card" id="drops-card-20y">
+      <h3 class="ga-h2">Three biggest drops and what caused them</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="ddsel-20y">Investment</label>
+        <select class="dash-select ga-ddsel" id="ddsel-20y">
+          <option value="sp500" selected>S&amp;P 500</option>
+          <option value="nasdaq">Nasdaq-100</option>
+          <option value="acwi">MSCI ACWI</option>
+          <option value="balanced">60/40 portfolio</option>
+          <option value="conservative">35/65 portfolio</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
+          <option value="checking">Checking (0.02%)</option>
+          <option value="agg">Bonds (Agg)</option>
+          <option value="jpst">Short-term corp. bonds</option>
+        </select>
+      </div>
+      <p class="ga-note">Each drop runs from a high to its lowest month-end before the investment got back above that high. Dollar figures apply the drop to $100,000 at the high.</p>
+      <div class="dd-list dash-skeleton" id="drops-20y" data-draw="ddlist" data-source="drops_20y"></div>
     </div>
 
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
@@ -1175,6 +1430,25 @@
       <p class="ga-note" data-draw="ytdnote" data-source="years_10y" data-field="end_month"></p>
     </div>
 
+    <div class="ga-card" id="drops-card-10y">
+      <h3 class="ga-h2">Three biggest drops and what caused them</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="ddsel-10y">Investment</label>
+        <select class="dash-select ga-ddsel" id="ddsel-10y">
+          <option value="sp500" selected>S&amp;P 500</option>
+          <option value="nasdaq">Nasdaq-100</option>
+          <option value="acwi">MSCI ACWI</option>
+          <option value="balanced">60/40 portfolio</option>
+          <option value="conservative">35/65 portfolio</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
+          <option value="checking">Checking (0.02%)</option>
+          <option value="agg">Bonds (Agg)</option>
+          <option value="jpst">Short-term corp. bonds</option>
+        </select>
+      </div>
+      <p class="ga-note">Each drop runs from a high to its lowest month-end before the investment got back above that high. Dollar figures apply the drop to $100,000 at the high.</p>
+      <div class="dd-list dash-skeleton" id="drops-10y" data-draw="ddlist" data-source="drops_10y"></div>
+    </div>
+
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>
   <section class="ga-period ga-rperiod" id="r5y" data-period="5y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term corp. bonds" aria-label="Risk, Last 5 years">
@@ -1210,6 +1484,25 @@
       <div class="ga-legend gr-legend"><span class="ga-leg-static gr-key"><span class="gr-key-bar"></span>Calendar-year return</span><span class="ga-leg-static gr-key"><span class="gr-key-dot"></span>Biggest drop within the year</span></div>
       <div class="ga-chart dash-skeleton" id="year-chart-5y" data-draw="yearchart" data-source="years_5y"></div>
       <p class="ga-note" data-draw="ytdnote" data-source="years_5y" data-field="end_month"></p>
+    </div>
+
+    <div class="ga-card" id="drops-card-5y">
+      <h3 class="ga-h2">Three biggest drops and what caused them</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="ddsel-5y">Investment</label>
+        <select class="dash-select ga-ddsel" id="ddsel-5y">
+          <option value="sp500" selected>S&amp;P 500</option>
+          <option value="nasdaq">Nasdaq-100</option>
+          <option value="acwi">MSCI ACWI</option>
+          <option value="balanced">60/40 portfolio</option>
+          <option value="conservative">35/65 portfolio</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
+          <option value="checking">Checking (0.02%)</option>
+          <option value="agg">Bonds (Agg)</option>
+          <option value="jpst">Short-term corp. bonds</option>
+        </select>
+      </div>
+      <p class="ga-note">Each drop runs from a high to its lowest month-end before the investment got back above that high. Dollar figures apply the drop to $100,000 at the high.</p>
+      <div class="dd-list dash-skeleton" id="drops-5y" data-draw="ddlist" data-source="drops_5y"></div>
     </div>
 
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
@@ -1249,6 +1542,25 @@
       <p class="ga-note" data-draw="ytdnote" data-source="years_2023" data-field="end_month"></p>
     </div>
 
+    <div class="ga-card" id="drops-card-2023">
+      <h3 class="ga-h2">Three biggest drops and what caused them</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="ddsel-2023">Investment</label>
+        <select class="dash-select ga-ddsel" id="ddsel-2023">
+          <option value="sp500" selected>S&amp;P 500</option>
+          <option value="nasdaq">Nasdaq-100</option>
+          <option value="acwi">MSCI ACWI</option>
+          <option value="balanced">60/40 portfolio</option>
+          <option value="conservative">35/65 portfolio</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
+          <option value="checking">Checking (0.02%)</option>
+          <option value="agg">Bonds (Agg)</option>
+          <option value="jpst">Short-term corp. bonds</option>
+        </select>
+      </div>
+      <p class="ga-note">Each drop runs from a high to its lowest month-end before the investment got back above that high. Dollar figures apply the drop to $100,000 at the high.</p>
+      <div class="dd-list dash-skeleton" id="drops-2023" data-draw="ddlist" data-source="drops_2023"></div>
+    </div>
+
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>
   <section class="ga-period ga-rperiod" id="r2y" data-period="2y" data-names="sp500:S&amp;P 500|nasdaq:Nasdaq-100|acwi:MSCI ACWI|balanced:60/40 portfolio|conservative:35/65 portfolio|cash:Cash Equivalents/Money Market/CDs|checking:Checking (0.02%)|agg:Bonds (Agg)|jpst:Short-term corp. bonds" aria-label="Risk, Last 2 years" hidden>
@@ -1284,6 +1596,25 @@
       <div class="ga-legend gr-legend"><span class="ga-leg-static gr-key"><span class="gr-key-bar"></span>Calendar-year return</span><span class="ga-leg-static gr-key"><span class="gr-key-dot"></span>Biggest drop within the year</span></div>
       <div class="ga-chart dash-skeleton" id="year-chart-2y" data-draw="yearchart" data-source="years_2y"></div>
       <p class="ga-note" data-draw="ytdnote" data-source="years_2y" data-field="end_month"></p>
+    </div>
+
+    <div class="ga-card" id="drops-card-2y">
+      <h3 class="ga-h2">Three biggest drops and what caused them</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="ddsel-2y">Investment</label>
+        <select class="dash-select ga-ddsel" id="ddsel-2y">
+          <option value="sp500" selected>S&amp;P 500</option>
+          <option value="nasdaq">Nasdaq-100</option>
+          <option value="acwi">MSCI ACWI</option>
+          <option value="balanced">60/40 portfolio</option>
+          <option value="conservative">35/65 portfolio</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
+          <option value="checking">Checking (0.02%)</option>
+          <option value="agg">Bonds (Agg)</option>
+          <option value="jpst">Short-term corp. bonds</option>
+        </select>
+      </div>
+      <p class="ga-note">Each drop runs from a high to its lowest month-end before the investment got back above that high. Dollar figures apply the drop to $100,000 at the high.</p>
+      <div class="dd-list dash-skeleton" id="drops-2y" data-draw="ddlist" data-source="drops_2y"></div>
     </div>
 
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
@@ -1323,6 +1654,25 @@
       <p class="ga-note" data-draw="ytdnote" data-source="years_1y" data-field="end_month"></p>
     </div>
 
+    <div class="ga-card" id="drops-card-1y">
+      <h3 class="ga-h2">Three biggest drops and what caused them</h3>
+      <div class="gr-controls"><label class="gr-sel-label" for="ddsel-1y">Investment</label>
+        <select class="dash-select ga-ddsel" id="ddsel-1y">
+          <option value="sp500" selected>S&amp;P 500</option>
+          <option value="nasdaq">Nasdaq-100</option>
+          <option value="acwi">MSCI ACWI</option>
+          <option value="balanced">60/40 portfolio</option>
+          <option value="conservative">35/65 portfolio</option>
+          <option value="cash">Cash Equivalents/Money Market/CDs</option>
+          <option value="checking">Checking (0.02%)</option>
+          <option value="agg">Bonds (Agg)</option>
+          <option value="jpst">Short-term corp. bonds</option>
+        </select>
+      </div>
+      <p class="ga-note">Each drop runs from a high to its lowest month-end before the investment got back above that high. Dollar figures apply the drop to $100,000 at the high.</p>
+      <div class="dd-list dash-skeleton" id="drops-1y" data-draw="ddlist" data-source="drops_1y"></div>
+    </div>
+
     <p class="ga-note gr-method">Drops are measured between month-end values, so falls that reversed within a month look smaller here. For example, the S&amp;P 500 fell 34% from its February 2020 high to its March 23 low, but 20% at the March month-end; in 2007–09 it fell 55% at the daily low and 51% at month-ends.</p>
   </section>
   </div>
@@ -1330,19 +1680,19 @@
   <details class="ga-card ga-details ga-about" id="about-data">
     <summary>How these numbers were built</summary>
     <ul>
-      <li><b>S&amp;P 500:</b> iShares Core S&amp;P 500 ETF (IVV) total return at NAV, dividends reinvested. Tracks the index within its 0.03% fee.</li>
-      <li><b>Nasdaq-100:</b> Nasdaq-100 Total Return Index (XNDX), dividends reinvested, month-end values from FRED (series NASDAQXNDX). This is the index itself with no fund fee, so a fund such as QQQ would trail it slightly.</li>
-      <li><b>MSCI ACWI:</b> iShares MSCI ACWI ETF (ACWI) total return at NAV, dividends reinvested, net of fund fees. The MSCI All Country World Index covers large- and mid-cap stocks in developed and emerging markets, nearly two-thirds of it U.S. (63.6% in MSCI’s August 2026 factsheet) Before the fund launched in March 2008 (20-year view only), a monthly-rebalanced blend of iShares S&amp;P 500, MSCI EAFE and MSCI Emerging Markets funds (44% / 47% / 9%) stands in, adjusted so 2007 matches MSCI’s published ACWI return of 11.66%. That blend tracked the ACWI fund within about 0.3% a month in 2008–2013.</li>
+      <li><b>S&amp;P 500:</b> iShares Core S&amp;P 500 ETF (IVV) total return at NAV, dividends reinvested. Tracks the index within its 0.03% fee. Before the fund launched in May 2000 (30-year view only), month-end S&amp;P 500 index changes plus dividends stand in, with dividends set so each calendar year matches S&amp;P’s published total return (1997: 33.36%, 1998: 28.58%, 1999: 21.04%).</li>
+      <li><b>Nasdaq-100:</b> Nasdaq-100 Total Return Index (XNDX), dividends reinvested, month-end values from FRED (series NASDAQXNDX). This is the index itself with no fund fee, so a fund such as QQQ would trail it slightly. The total-return index starts in March 1999, so the 30-year view uses the Nasdaq-100 price index (FRED series NASDAQ100) before then, leaving out dividends that were well under 1% a year.</li>
+      <li><b>MSCI ACWI:</b> iShares MSCI ACWI ETF (ACWI) total return at NAV, dividends reinvested, net of fund fees. The MSCI All Country World Index covers large- and mid-cap stocks in developed and emerging markets, nearly two-thirds of it U.S. (63.6% in MSCI’s August 2026 factsheet) Before the fund launched in March 2008 (20-year view only), a monthly-rebalanced blend of iShares S&amp;P 500, MSCI EAFE and MSCI Emerging Markets funds (44% / 47% / 9%) stands in, adjusted so 2007 matches MSCI’s published ACWI return of 11.66%. That blend tracked the ACWI fund within about 0.3% a month in 2008–2013. For December 1996 to November 2006 (30-year view only), monthly returns come from Fama/French developed- and emerging-market stock returns (Kenneth French Data Library), weighted 94% / 6%, adjusted so each year matches MSCI World’s published return for 1997–2000 and MSCI ACWI’s for 2001–2006. Checked against 2001–2005, the method landed within 0.5 percentage points of ACWI’s published yearly returns.</li>
       <li><b>Checking account:</b> $100,000 left in checking earning 0.02% APY, compounded monthly, with no fees or withdrawals.</li>
-      <li><b>Bonds:</b> iShares Core U.S. Aggregate Bond ETF (AGG) total return at NAV with every interest payment reinvested, which tracks the Bloomberg U.S. Aggregate Bond Index within its 0.03% fee.</li>
-      <li><b>Short-term corporate bonds:</b> the iShares Short-Term Corporate Bond ETF (IGSB) total return at NAV, monthly income reinvested, net of its 0.04% fee. Since 2018 it has tracked the ICE BofA 1–5 Year US Corporate Index: investment-grade U.S. corporate bonds maturing in 1 to 5 years. Before that, as the iShares 1-3 Year Credit Bond ETF, it held investment-grade bonds maturing in 1 to 3 years, mostly corporate. The fund began in January 2007, so 3-month Treasury bills stand in for December 2006 and January 2007 (20-year view only).</li>
-      <li><b>60/40 and 35/65 portfolios:</b> 60% or 35% IVV with the rest in AGG, rebalanced back to target at every month-end. No trading costs or taxes.</li>
-      <li><b>Cash Equivalents/Money Market/CDs:</b> a large U.S. government money market fund, income reinvested. Actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches the fund’s published return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to the fund’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
+      <li><b>Bonds:</b> iShares Core U.S. Aggregate Bond ETF (AGG) total return at NAV with every interest payment reinvested, which tracks the Bloomberg U.S. Aggregate Bond Index within its 0.03% fee. Before the fund’s first full month (October 2003; 30-year view only), monthly returns are estimated from month-end 5-year Treasury yields (FRED series DGS5), adjusted so each quarter matches a large total bond market index fund’s published quarterly return and each calendar year matches the index’s published return (1997: 9.65%, 1998: 8.69%, 1999: −0.82%, 2000: 11.63%, 2001: 8.44%, 2002: 10.26%, 2003: 4.10%). The month-to-month path of those years is an estimate.</li>
+      <li><b>Short-term corporate bonds:</b> the iShares Short-Term Corporate Bond ETF (IGSB) total return at NAV, monthly income reinvested, net of its 0.04% fee. Since 2018 it has tracked the ICE BofA 1–5 Year US Corporate Index: investment-grade U.S. corporate bonds maturing in 1 to 5 years. Before that, as the iShares 1-3 Year Credit Bond ETF, it held investment-grade bonds maturing in 1 to 3 years, mostly corporate. The fund began in January 2007. Before its first full month (February 2007), monthly returns are estimated from month-end 3-year Treasury yields (FRED series DGS3), adjusted so each quarter and calendar year matches a large short-term investment-grade bond fund’s published returns (for example 1998: 6.63%, 2002: 5.12%, 2006: 5.02%).</li>
+      <li><b>60/40 and 35/65 portfolios:</b> 60% or 35% in the S&amp;P 500 line with the rest in the bond (Agg) line, rebalanced back to target at every month-end. No trading costs or taxes.</li>
+      <li><b>Cash Equivalents/Money Market/CDs:</b> a large U.S. government money market fund, income reinvested. Actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches the fund’s published return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to the fund’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). For the 30-year view, Dec 1996 – Nov 2006 are estimated from the federal funds rate less the fund’s 0.29% expense ratio at the time, scaled to its published calendar-year returns (1996: 5.24%, 1997: 5.38%, 1998: 5.31%, 1999: 4.94%, 2000: 6.19%, 2001: 4.22%, 2002: 1.64%, 2003: 0.89%, 2004: 1.08%, 2005: 2.96%; 2006’s 4.84% is worked out from its published 5- and 10-year averages). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
       <li><b>CDs:</b> banks’ featured short-term CDs (often 4 to 9 months) have typically paid close to money market yields. There’s no public month-by-month history of those offers, but 6-month Treasury bills, whose yields featured CD rates have tended to follow, grew $100,000 to $139,044 over the 20 years, against $138,884 for the money market fund (FRED series TB6MS, held as a ladder of six bills). The average bank CD has paid far less: the FDIC national average for a 12-month CD was 1.81% in November 2026 (FRED NDR12MCD), so the CD rate you get depends on shopping for a featured or online rate.</li>
       <li><b>Inflation:</b> CPI-U, all items, U.S. city average, not seasonally adjusted (BLS series CUUR0000SA0, the index behind the BLS CPI Inflation Calculator; values checked against the BLS data API). October 2025 CPI was never published because of the federal shutdown, so that month is interpolated. Each month’s CPI comes out in the middle of the next month, so the CPI line and inflation-adjusted figures can end a month before the market values.</li>
       <li><b>Buying power:</b> month-end value × CPI(start month) ÷ CPI(that month).</li>
       <li><b>After taxes and inflation:</b> the month-end value less 20% of any gain over the starting $100,000, as if sold that month (no tax on losses, and no credit for them), then adjusted for inflation like the buying-power chart. A simplification: interest from cash, CDs and bonds is usually taxed every year as ordinary income, often above 20%, and stock dividends are taxed yearly too, so real-world results for those can be somewhat lower; retirement accounts are taxed differently.</li>
-      <li><b>Risk &amp; drawdowns:</b> a drop is the fall from the highest earlier month-end value. “Worst drop” covers the whole period; “biggest drop within the year” runs from the prior December’s value through that year. Dollar drops apply the percentage to $100,000 at the high. Return per year is the compound annual growth rate. All from month-end values, so drops that reversed within a month look smaller than they were.</li>
+      <li><b>Risk &amp; drawdowns:</b> a drop is the fall from the highest earlier month-end value. “Worst drop” covers the whole period; “biggest drop within the year” runs from the prior December’s value through that year. “Three biggest drops” splits the period into separate episodes, each lasting until the value got back above its earlier high, and lists the three deepest of at least 1%; the notes on causes summarize news coverage from the time. Dollar drops apply the percentage to $100,000 at the high. Return per year is the compound annual growth rate. All from month-end values, so drops that reversed within a month look smaller than they were.</li>
       <li><b>Updates:</b> refreshed automatically around the 16th of each month, after the prior month’s CPI is released.</li>
       <li>Past performance does not predict future returns.</li>
     </ul>

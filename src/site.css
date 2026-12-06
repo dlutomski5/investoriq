@@ -96,10 +96,10 @@ html, body { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-
   .ga { gap: 22px; }
   .ga-top > .ga-sub { font-size: 15.5px; }
   .ga-tabs.ga-viewtabs { gap: 22px; }
-  .ga-tabs:not(.ga-viewtabs) { display: grid; grid-template-columns: repeat(3, 1fr); align-self: stretch; }
+  .ga-tabs:not(.ga-viewtabs) { display: grid; grid-template-columns: repeat(4, 1fr); align-self: stretch; }
   .ga-tabs:not(.ga-viewtabs) .ga-tab { padding: 9px 6px; text-align: center; }
-  .ga-tabs:not(.ga-viewtabs) .ga-tab:nth-child(-n+3) { border-bottom: 1px solid var(--iq-line); }
-  .ga-tabs:not(.ga-viewtabs) .ga-tab:not(:nth-child(3n+1)) { border-left: 1px solid var(--iq-line); }
+  .ga-tabs:not(.ga-viewtabs) .ga-tab:nth-child(-n+4) { border-bottom: 1px solid var(--iq-line); }
+  .ga-tabs:not(.ga-viewtabs) .ga-tab:not(:nth-child(4n+1)) { border-left: 1px solid var(--iq-line); }
   .ga-card { padding: 18px 16px; }
   .ga-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
   .ga-tile { padding: 14px 12px 16px; }

@@ -7,7 +7,7 @@ import calendar, json, pathlib, re, sys
 
 R = pathlib.Path(__file__).resolve().parent
 SITE = 'https://investoriq.win/'
-PERIODS = ('20y', '10y', '5y', '2023', '2y', '1y')
+PERIODS = ('30y', '20y', '10y', '5y', '2023', '2y', '1y')
 SERIES = ('sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst', 'cpi')
 
 page = (R / 'src/index.html').read_text(encoding='utf-8')
