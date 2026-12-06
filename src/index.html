@@ -115,17 +115,17 @@
 
     <div class="ga-card" id="growth-chart-card-20y">
       <h3 class="ga-h2">Value of $100,000, month by month</h3>
-      <p class="ga-note">Hover or tap the chart for any month; tap a name to hide or show its line.</p>
+      <p class="ga-note">Showing the S&amp;P 500, cash, checking and inflation. Tap any other name to add its line, and tap again to remove it. Hover or tap the chart for any month.</p>
       <div class="ga-legend" id="legend-nominal-20y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="nominal" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cpi" aria-pressed="true"><span class="ga-sw ga-dashed" data-series="cpi"></span><span class="ga-leg-name">Inflation (CPI)</span></button>
       </div>
       <div class="ga-axcap"><span>Value (USD)</span><span>Cumulative gain / loss</span></div>
@@ -138,14 +138,14 @@
       <p class="ga-note">Each value is divided by the rise in CPI since <span class="dash-skeleton" data-draw="pbase" data-source="growth_20y" data-field="month" data-row="0">—</span>, so it reads in <span class="dash-skeleton" data-draw="pbase" data-source="growth_20y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment grew faster than prices; below it, it lost buying power.</p>
       <div class="ga-legend" id="legend-real-20y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="real" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>USD buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_20y" data-field="month" data-row="0">—</span> dollars)</span><span>Real gain / loss</span></div>
@@ -158,14 +158,14 @@
       <p class="ga-note">What $100,000 would be worth if sold at each month-end, after paying a 20% effective tax rate on any gain (losses aren’t taxed), in <span class="dash-skeleton" data-draw="pbase" data-source="growth_20y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment beat both taxes and inflation.</p>
       <div class="ga-legend" id="legend-aftertax-20y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>After-tax buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_20y" data-field="month" data-row="0">—</span> dollars)</span><span>After-tax real gain / loss</span></div>
@@ -293,17 +293,17 @@
 
     <div class="ga-card" id="growth-chart-card-10y">
       <h3 class="ga-h2">Value of $100,000, month by month</h3>
-      <p class="ga-note">Hover or tap the chart for any month; tap a name to hide or show its line.</p>
+      <p class="ga-note">Showing the S&amp;P 500, cash, checking and inflation. Tap any other name to add its line, and tap again to remove it. Hover or tap the chart for any month.</p>
       <div class="ga-legend" id="legend-nominal-10y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="nominal" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cpi" aria-pressed="true"><span class="ga-sw ga-dashed" data-series="cpi"></span><span class="ga-leg-name">Inflation (CPI)</span></button>
       </div>
       <div class="ga-axcap"><span>Value (USD)</span><span>Cumulative gain / loss</span></div>
@@ -316,14 +316,14 @@
       <p class="ga-note">Each value is divided by the rise in CPI since <span class="dash-skeleton" data-draw="pbase" data-source="growth_10y" data-field="month" data-row="0">—</span>, so it reads in <span class="dash-skeleton" data-draw="pbase" data-source="growth_10y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment grew faster than prices; below it, it lost buying power.</p>
       <div class="ga-legend" id="legend-real-10y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="real" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>USD buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_10y" data-field="month" data-row="0">—</span> dollars)</span><span>Real gain / loss</span></div>
@@ -336,14 +336,14 @@
       <p class="ga-note">What $100,000 would be worth if sold at each month-end, after paying a 20% effective tax rate on any gain (losses aren’t taxed), in <span class="dash-skeleton" data-draw="pbase" data-source="growth_10y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment beat both taxes and inflation.</p>
       <div class="ga-legend" id="legend-aftertax-10y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>After-tax buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_10y" data-field="month" data-row="0">—</span> dollars)</span><span>After-tax real gain / loss</span></div>
@@ -471,17 +471,17 @@
 
     <div class="ga-card" id="growth-chart-card-5y">
       <h3 class="ga-h2">Value of $100,000, month by month</h3>
-      <p class="ga-note">Hover or tap the chart for any month; tap a name to hide or show its line.</p>
+      <p class="ga-note">Showing the S&amp;P 500, cash, checking and inflation. Tap any other name to add its line, and tap again to remove it. Hover or tap the chart for any month.</p>
       <div class="ga-legend" id="legend-nominal-5y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="nominal" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cpi" aria-pressed="true"><span class="ga-sw ga-dashed" data-series="cpi"></span><span class="ga-leg-name">Inflation (CPI)</span></button>
       </div>
       <div class="ga-axcap"><span>Value (USD)</span><span>Cumulative gain / loss</span></div>
@@ -494,14 +494,14 @@
       <p class="ga-note">Each value is divided by the rise in CPI since <span class="dash-skeleton" data-draw="pbase" data-source="growth_5y" data-field="month" data-row="0">—</span>, so it reads in <span class="dash-skeleton" data-draw="pbase" data-source="growth_5y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment grew faster than prices; below it, it lost buying power.</p>
       <div class="ga-legend" id="legend-real-5y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="real" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>USD buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_5y" data-field="month" data-row="0">—</span> dollars)</span><span>Real gain / loss</span></div>
@@ -514,14 +514,14 @@
       <p class="ga-note">What $100,000 would be worth if sold at each month-end, after paying a 20% effective tax rate on any gain (losses aren’t taxed), in <span class="dash-skeleton" data-draw="pbase" data-source="growth_5y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment beat both taxes and inflation.</p>
       <div class="ga-legend" id="legend-aftertax-5y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>After-tax buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_5y" data-field="month" data-row="0">—</span> dollars)</span><span>After-tax real gain / loss</span></div>
@@ -649,17 +649,17 @@
 
     <div class="ga-card" id="growth-chart-card-2023">
       <h3 class="ga-h2">Value of $100,000, month by month</h3>
-      <p class="ga-note">Hover or tap the chart for any month; tap a name to hide or show its line.</p>
+      <p class="ga-note">Showing the S&amp;P 500, cash, checking and inflation. Tap any other name to add its line, and tap again to remove it. Hover or tap the chart for any month.</p>
       <div class="ga-legend" id="legend-nominal-2023" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="nominal" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cpi" aria-pressed="true"><span class="ga-sw ga-dashed" data-series="cpi"></span><span class="ga-leg-name">Inflation (CPI)</span></button>
       </div>
       <div class="ga-axcap"><span>Value (USD)</span><span>Cumulative gain / loss</span></div>
@@ -672,14 +672,14 @@
       <p class="ga-note">Each value is divided by the rise in CPI since <span class="dash-skeleton" data-draw="pbase" data-source="growth_2023" data-field="month" data-row="0">—</span>, so it reads in <span class="dash-skeleton" data-draw="pbase" data-source="growth_2023" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment grew faster than prices; below it, it lost buying power.</p>
       <div class="ga-legend" id="legend-real-2023" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="real" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>USD buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_2023" data-field="month" data-row="0">—</span> dollars)</span><span>Real gain / loss</span></div>
@@ -692,14 +692,14 @@
       <p class="ga-note">What $100,000 would be worth if sold at each month-end, after paying a 20% effective tax rate on any gain (losses aren’t taxed), in <span class="dash-skeleton" data-draw="pbase" data-source="growth_2023" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment beat both taxes and inflation.</p>
       <div class="ga-legend" id="legend-aftertax-2023" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>After-tax buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_2023" data-field="month" data-row="0">—</span> dollars)</span><span>After-tax real gain / loss</span></div>
@@ -827,17 +827,17 @@
 
     <div class="ga-card" id="growth-chart-card-2y">
       <h3 class="ga-h2">Value of $100,000, month by month</h3>
-      <p class="ga-note">Hover or tap the chart for any month; tap a name to hide or show its line.</p>
+      <p class="ga-note">Showing the S&amp;P 500, cash, checking and inflation. Tap any other name to add its line, and tap again to remove it. Hover or tap the chart for any month.</p>
       <div class="ga-legend" id="legend-nominal-2y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="nominal" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cpi" aria-pressed="true"><span class="ga-sw ga-dashed" data-series="cpi"></span><span class="ga-leg-name">Inflation (CPI)</span></button>
       </div>
       <div class="ga-axcap"><span>Value (USD)</span><span>Cumulative gain / loss</span></div>
@@ -850,14 +850,14 @@
       <p class="ga-note">Each value is divided by the rise in CPI since <span class="dash-skeleton" data-draw="pbase" data-source="growth_2y" data-field="month" data-row="0">—</span>, so it reads in <span class="dash-skeleton" data-draw="pbase" data-source="growth_2y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment grew faster than prices; below it, it lost buying power.</p>
       <div class="ga-legend" id="legend-real-2y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="real" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>USD buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_2y" data-field="month" data-row="0">—</span> dollars)</span><span>Real gain / loss</span></div>
@@ -870,14 +870,14 @@
       <p class="ga-note">What $100,000 would be worth if sold at each month-end, after paying a 20% effective tax rate on any gain (losses aren’t taxed), in <span class="dash-skeleton" data-draw="pbase" data-source="growth_2y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment beat both taxes and inflation.</p>
       <div class="ga-legend" id="legend-aftertax-2y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>After-tax buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_2y" data-field="month" data-row="0">—</span> dollars)</span><span>After-tax real gain / loss</span></div>
@@ -1005,17 +1005,17 @@
 
     <div class="ga-card" id="growth-chart-card-1y">
       <h3 class="ga-h2">Value of $100,000, month by month</h3>
-      <p class="ga-note">Hover or tap the chart for any month; tap a name to hide or show its line.</p>
+      <p class="ga-note">Showing the S&amp;P 500, cash, checking and inflation. Tap any other name to add its line, and tap again to remove it. Hover or tap the chart for any month.</p>
       <div class="ga-legend" id="legend-nominal-1y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="nominal" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="nominal" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <button type="button" class="ga-leg" data-chart="nominal" data-series="cpi" aria-pressed="true"><span class="ga-sw ga-dashed" data-series="cpi"></span><span class="ga-leg-name">Inflation (CPI)</span></button>
       </div>
       <div class="ga-axcap"><span>Value (USD)</span><span>Cumulative gain / loss</span></div>
@@ -1028,14 +1028,14 @@
       <p class="ga-note">Each value is divided by the rise in CPI since <span class="dash-skeleton" data-draw="pbase" data-source="growth_1y" data-field="month" data-row="0">—</span>, so it reads in <span class="dash-skeleton" data-draw="pbase" data-source="growth_1y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment grew faster than prices; below it, it lost buying power.</p>
       <div class="ga-legend" id="legend-real-1y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="real" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="real" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="real" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>USD buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_1y" data-field="month" data-row="0">—</span> dollars)</span><span>Real gain / loss</span></div>
@@ -1048,14 +1048,14 @@
       <p class="ga-note">What $100,000 would be worth if sold at each month-end, after paying a 20% effective tax rate on any gain (losses aren’t taxed), in <span class="dash-skeleton" data-draw="pbase" data-source="growth_1y" data-field="month" data-row="0">—</span> dollars. Above the dashed $100K line, an investment beat both taxes and inflation.</p>
       <div class="ga-legend" id="legend-aftertax-1y" role="group" aria-label="Show or hide lines">
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="sp500" aria-pressed="true"><span class="ga-sw" data-series="sp500"></span><span class="ga-leg-name">S&amp;P 500</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="true"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="true"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="true"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="true"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="nasdaq" aria-pressed="false"><span class="ga-sw" data-series="nasdaq"></span><span class="ga-leg-name">Nasdaq-100</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="acwi" aria-pressed="false"><span class="ga-sw" data-series="acwi"></span><span class="ga-leg-name">MSCI ACWI</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="balanced" aria-pressed="false"><span class="ga-sw" data-series="balanced"></span><span class="ga-leg-name">60/40 portfolio</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="conservative" aria-pressed="false"><span class="ga-sw" data-series="conservative"></span><span class="ga-leg-name">35/65 portfolio</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="cash" aria-pressed="true"><span class="ga-sw" data-series="cash"></span><span class="ga-leg-name">Cash Equivalents/<wbr>Money Market/<wbr>CDs</span></button>
       <button type="button" class="ga-leg" data-chart="aftertax" data-series="checking" aria-pressed="true"><span class="ga-sw" data-series="checking"></span><span class="ga-leg-name">Checking (0.02% APY)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="true"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
-      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="true"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="agg" aria-pressed="false"><span class="ga-sw" data-series="agg"></span><span class="ga-leg-name">Bonds (Bloomberg U.S. Agg)</span></button>
+      <button type="button" class="ga-leg" data-chart="aftertax" data-series="jpst" aria-pressed="false"><span class="ga-sw" data-series="jpst"></span><span class="ga-leg-name">Short-term bonds (JPST)</span></button>
       <span class="ga-leg-static"><span class="ga-sw ga-ref"></span>Break-even with inflation</span>
       </div>
       <div class="ga-axcap"><span>After-tax buying power (<span class="dash-skeleton" data-draw="pbase" data-source="growth_1y" data-field="month" data-row="0">—</span> dollars)</span><span>After-tax real gain / loss</span></div>
@@ -1332,13 +1332,13 @@
     <ul>
       <li><b>S&amp;P 500:</b> iShares Core S&amp;P 500 ETF (IVV) total return at NAV, dividends reinvested. Tracks the index within its 0.03% fee.</li>
       <li><b>Nasdaq-100:</b> Nasdaq-100 Total Return Index (XNDX), dividends reinvested, month-end values from FRED (series NASDAQXNDX). This is the index itself with no fund fee, so a fund such as QQQ would trail it slightly.</li>
-      <li><b>MSCI ACWI:</b> iShares MSCI ACWI ETF (ACWI) total return at NAV, dividends reinvested, net of fund fees. The MSCI All Country World Index covers large- and mid-cap stocks in developed and emerging markets, about 60% of it U.S. Before the fund launched in March 2008 (20-year view only), a monthly-rebalanced blend of iShares S&amp;P 500, MSCI EAFE and MSCI Emerging Markets funds (44% / 47% / 9%) stands in, adjusted so 2007 matches MSCI’s published ACWI return of 11.66%. That blend tracked the ACWI fund within about 0.3% a month in 2008–2013.</li>
-      <li><b>CDs:</b> banks’ featured short-term CDs (often 4 to 9 months) have typically paid close to money market yields. There’s no public month-by-month history of those offers, but 6-month Treasury bills, which they track, grew $100,000 to $139,044 over the 20 years, against $138,884 for VMFXX (FRED series TB6MS, held as a ladder of six bills). The average bank CD has paid far less: the FDIC national average for a 12-month CD was 1.81% in November 2026 (FRED NDR12MCD), so the CD rate you get depends on shopping for a featured or online rate.</li>
+      <li><b>MSCI ACWI:</b> iShares MSCI ACWI ETF (ACWI) total return at NAV, dividends reinvested, net of fund fees. The MSCI All Country World Index covers large- and mid-cap stocks in developed and emerging markets, nearly two-thirds of it U.S. (63.6% in MSCI’s August 2026 factsheet) Before the fund launched in March 2008 (20-year view only), a monthly-rebalanced blend of iShares S&amp;P 500, MSCI EAFE and MSCI Emerging Markets funds (44% / 47% / 9%) stands in, adjusted so 2007 matches MSCI’s published ACWI return of 11.66%. That blend tracked the ACWI fund within about 0.3% a month in 2008–2013.</li>
       <li><b>Checking account:</b> $100,000 left in checking earning 0.02% APY, compounded monthly, with no fees or withdrawals.</li>
       <li><b>Bonds:</b> iShares Core U.S. Aggregate Bond ETF (AGG) total return at NAV with every interest payment reinvested, which tracks the Bloomberg U.S. Aggregate Bond Index within its 0.03% fee.</li>
       <li><b>Short-term bonds (JPST):</b> JPMorgan Ultra-Short Income ETF total return with monthly income reinvested. Monthly returns from 2021 on are published figures; 2018–2020 quarterly returns are spread evenly across each quarter’s months; 2017 and the months from July 2026 on use JPMorgan’s published NAV returns (Aug/Sep 2026 split using the ICE BofA 1–3 Year U.S. Corporate index); the newest month uses the prior month’s return until JPMorgan posts it. Before its May 2017 launch (10- and 20-year views), 3-month Treasury bills stand in, so most of the 20-year JPST line is T-bills. The series matches JPMorgan’s published 3- and 5-year NAV returns within 0.05 percentage points.</li>
       <li><b>60/40 and 35/65 portfolios:</b> 60% or 35% IVV with the rest in AGG, rebalanced back to target at every month-end. No trading costs or taxes.</li>
-      <li><b>Cash Equivalents/Money Market/CDs (VMFXX):</b> actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches Vanguard’s published VMFXX return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to Vanguard’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
+      <li><b>Cash Equivalents/Money Market/CDs:</b> the Vanguard Federal Money Market Fund (VMFXX), income reinvested. Actual monthly income per $1 share from Jan 2025 on (except Feb 2025). Other months are estimated from the federal funds rate less the fund’s 0.11% expense ratio, scaled so each calendar year matches Vanguard’s published VMFXX return (2009: 0.40%, 2010: 0.02%, 2011: 0.01%, 2012: 0.01%, 2013: 0.02%, 2014: 0.01%, 2015: 0.04%, 2016: 0.30%, 2017: 0.81%, 2018: 1.78%, 2019: 2.14%, 2020: 0.45%, 2021: 0.01%, 2022: 1.55%, 2023: 5.09%, 2024: 5.23%, 2025: 4.22%). Dec 2006 – 2008 are estimated the same way and calibrated to Vanguard’s published 5-year returns to Dec 2009 (3.14% a year) and to June 2012 (1.08% a year). If the newest month’s income isn’t posted yet, the prior month’s rate stands in until it is.</li>
+      <li><b>CDs:</b> banks’ featured short-term CDs (often 4 to 9 months) have typically paid close to money market yields. There’s no public month-by-month history of those offers, but 6-month Treasury bills, whose yields featured CD rates have tended to follow, grew $100,000 to $139,044 over the 20 years, against $138,884 for VMFXX (FRED series TB6MS, held as a ladder of six bills). The average bank CD has paid far less: the FDIC national average for a 12-month CD was 1.81% in November 2026 (FRED NDR12MCD), so the CD rate you get depends on shopping for a featured or online rate.</li>
       <li><b>Inflation:</b> CPI-U, all items, U.S. city average, not seasonally adjusted (BLS series CUUR0000SA0, the index behind the BLS CPI Inflation Calculator; values checked against the BLS data API). October 2025 CPI was never published because of the federal shutdown, so that month is interpolated. Each month’s CPI comes out in the middle of the next month, so the CPI line and inflation-adjusted figures can end a month before the market values.</li>
       <li><b>Buying power:</b> month-end value × CPI(start month) ÷ CPI(that month).</li>
       <li><b>After taxes and inflation:</b> the month-end value less 20% of any gain over the starting $100,000, as if sold that month (no tax on losses, and no credit for them), then adjusted for inflation like the buying-power chart. A simplification: interest from cash, CDs and bonds is usually taxed every year as ordinary income, often above 20%, and stock dividends are taxed yearly too, so real-world results for those can be somewhat lower; retirement accounts are taxed differently.</li>
@@ -1348,7 +1348,7 @@
     </ul>
   </details>
 
-  <p class="ga-disclaimer">For educational purposes only; not investment advice or an offer to buy or sell any security. Past performance does not guarantee future results. Returns are hypothetical: they assume all income is reinvested, include fund expenses where a fund stands in for an index, and leave out taxes and advisory or trading costs. You can’t invest directly in an index.</p>
+  <p class="ga-disclaimer">For educational purposes only; not investment advice or an offer to buy or sell any security. Past performance does not guarantee future results. Returns are hypothetical: they assume all income is reinvested, include fund expenses where a fund stands in for an index, and leave out advisory or trading costs; only the after-tax chart includes taxes, at an assumed 20% rate. You can’t invest directly in an index.</p>
 </div>
 
 <script src="app.js"></script>

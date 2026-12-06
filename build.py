@@ -158,7 +158,7 @@ foot = (f'\n<footer class="iq-foot"><span class="iq-foot-brand">{mark_svg()}Inve
         f'<p>© {end[:4]} InvestorIQ</p></footer>\n')
 
 desc = ('How $100,000 grew over 1 to 20 years in the S&amp;P 500, Nasdaq-100, world stocks, 60/40 and 35/65 portfolios, '
-        'bonds, cash and a checking account, next to inflation, with the worst drops along the way. Updated monthly.')
+        'bonds, cash and CDs, and a checking account: before and after inflation and taxes, with the worst drops along the way. Updated monthly.')
 title = 'InvestorIQ | Growth of $100,000: stocks, bonds, cash and inflation'
 
 html = f"""<!DOCTYPE html>

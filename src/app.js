@@ -2,7 +2,14 @@
   const KEYS = ['sp500', 'nasdaq', 'acwi', 'balanced', 'conservative', 'cash', 'checking', 'agg', 'jpst', 'cpi'];
   window.gaKeys = KEYS;
   window.gaHidden = window.gaHidden || {};
-  window.gaHiddenSet = (p, chart) => (window.gaHidden[p + ':' + chart] = window.gaHidden[p + ':' + chart] || new Set());
+  window.gaHiddenSet = (p, chart) => {
+    const id = p + ':' + chart;
+    if (!window.gaHidden[id]) {
+      window.gaHidden[id] = new Set(Array.from(document.querySelectorAll('[data-period="' + p + '"] .ga-leg[data-chart="' + chart + '"][aria-pressed="false"]'))
+        .map((b) => b.getAttribute('data-series')));
+    }
+    return window.gaHidden[id];
+  };
   window.gaSection = (el) => el.closest('[data-period]');
   window.gaPeriod = (el) => { const s = window.gaSection(el); return s ? s.getAttribute('data-period') : '5y'; };
   window.gaBase = (el) => { const d = dash.data('growth_' + window.gaPeriod(el)); return d.status === 'ok' && d.data.length ? window.gaFmtMonth(d.data[0].month) : ''; };
@@ -30,7 +37,7 @@
     return el ? el.textContent : k;
   };
   window.gaFmtUsd = (v) => (v == null ? '—' : '$' + d3.format(',.0f')(v));
-  window.gaFmtPct = (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format('.1f')(Math.abs(v)) + '%');
+  window.gaFmtPct = (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format(Math.abs(v) < 0.095 && v !== 0 ? '.2f' : ',.1f')(Math.abs(v)) + '%');
   window.gaFmtMonth = (m) => d3.utcFormat('%b %Y')(d3.utcParse('%Y-%m')(m));
   window.gaNum = (v) => (v == null || v === '' ? null : +v);
 
@@ -134,8 +141,8 @@
           series: k,
           end_month: last.month,
           end_value: Math.round(num(last[k])),
-          cum_pct: Math.round((ratio - 1) * 1000) / 10,
-          cagr_pct: Math.round((Math.pow(ratio, 1 / years) - 1) * 1000) / 10,
+          cum_pct: Math.round((ratio - 1) * 10000) / 100,
+          cagr_pct: Math.round((Math.pow(ratio, 1 / years) - 1) * 10000) / 100,
           cpi_month: cpiEnd ? cpiEnd.month : null,
           pct_through_cpi_month: cpiEnd ? Math.round((num(cpiEnd[k]) / num(start[k]) - 1) * 1000) / 10 : null,
           real_end_value: realValue == null ? null : Math.round(realValue),
@@ -1051,6 +1058,11 @@ dash.draw('taxtake', (el) => {
       parts.push(mark(src, 'up_years', 'series=' + k, String(s.up_years)));
       t(' of ');
       parts.push(mark(src, 'full_years', 'series=' + k, String(s.full_years)));
+      if (!(s.worst_drop_pct < 0)) {
+        t(' full years higher and never fell at a month-end.');
+        el.replaceChildren(...parts);
+        return;
+      }
       t(' full years higher, yet the average year still included a drop of ');
       parts.push(mark(src, 'avg_drop_pct', 'series=' + k, fmtPct(s.avg_drop_pct)));
       t(' from a high along the way (');
